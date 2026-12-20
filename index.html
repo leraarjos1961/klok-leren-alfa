@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<title>Klok leren α</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klok leren α">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--ink:#333;--mute:#666;--line:#ccc;--pet:#056181;--teal:#09b9bb;--mint:#82ccb1;--or:#e06025;--peach:#f6d2c0;box-sizing:border-box}
+*,*:before,*:after{box-sizing:inherit}
+html,body{margin:0;background:#fff;color:var(--ink);font:20px/1.45 Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
+main{max-width:520px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--teal);margin:18px 0 16px;padding-bottom:8px}
+h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
+.seg{display:flex;gap:8px;margin:0 0 8px}
+.seg button{flex:1;min-height:48px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:6px;font:inherit;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--pet);color:#fff}
+.desc{color:var(--mute);font-size:.95rem;margin:8px 0 4px;min-height:1.4em}
+.score{color:var(--mute);font-size:.95rem;margin:0 0 8px;min-height:1.4em}
+.q{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;text-align:center;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.q svg{width:200px;height:200px}
+.dig{font-size:3.4rem;font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums}
+.ask{margin:20px 0 10px;font-weight:700;color:var(--pet)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:84px;border:1px solid var(--pet);background:#fff;color:var(--ink);border-radius:6px;font:inherit;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.opt svg{width:110px;height:110px}
+.opt.dig{font-size:1.9rem}
+.opt.ok,.good{border:3px solid var(--pet);background:#e7f5ef}
+.opt.no{border:3px solid var(--or);background:#fcebe2}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.act{min-height:52px;width:100%;margin-top:16px;border:0;border-radius:6px;background:var(--pet);color:#fff;font:inherit;font-weight:700}
+.act.sec{background:#fff;color:var(--pet);border:1px solid var(--pet);margin:0;width:auto;padding:0 20px}
+.link{background:none;border:0;color:var(--pet);font:inherit;text-decoration:underline;min-height:44px}
+.fb{min-height:1.5em;margin:14px 0 0;font-weight:700}
+.fb.ok{color:var(--pet)}.fb.no{color:#b34a14}
+.hide{display:none}
+.say{font-size:1.2rem}
+.sent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:1.15rem}
+select,input{font:inherit;min-height:48px;border:1px solid var(--pet);border-radius:6px;background:#fff;color:var(--ink);padding:0 8px}
+.typ{display:flex;gap:10px;align-items:flex-end;justify-content:center;font-size:2rem}
+.typ label{display:flex;flex-direction:column;font-size:.9rem;color:var(--mute)}
+.typ input{width:4.2ch;font-size:2rem;text-align:center;min-height:60px;padding:0}
+.hint{color:var(--mute);font-size:.95rem;text-align:center;margin:8px 0 0}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.hr{display:flex;align-items:center;gap:12px}
+.snd{min-width:44px;min-height:44px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0}
+.ddw{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute);font-size:1rem}
+.q .ddw svg{width:88px;height:62px;border:1px solid var(--line);border-radius:8px}
+.shape{position:fixed;pointer-events:none;z-index:9;opacity:0;animation:rise 1.1s ease-out forwards}
+.s0{width:18px;height:18px;border:5px solid var(--c);border-radius:50%}
+.s1{width:14px;height:14px;background:var(--c)}
+.s2{width:22px;height:11px;background:var(--c);border-radius:11px 11px 0 0}
+@keyframes rise{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),-150px) rotate(120deg)}}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.pop,.shake{animation:none}.shape{display:none}}
+.act.sec{display:inline-flex;gap:8px;align-items:center;justify-content:center}
+svg.mi,.q svg.mi,.opt svg.mi{width:34px;height:24px}
+svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
+.opt.sp{flex-direction:column;gap:10px;min-height:150px;cursor:default}
+.num{font-size:2.2rem;font-weight:700;color:var(--pet);line-height:1}
+.two{display:flex;gap:10px;justify-content:center}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:52px;border:1px solid var(--pet);border-radius:6px;background:#fff;color:var(--pet);padding:0 12px}
+.ic:disabled{opacity:.45}
+.rec{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rb{border:0;background:none;padding:0}
+.rb svg{width:84px;height:84px}
+.rb.on svg{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.rb.on svg{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Klok leren α</h1><div class="hr"><button class="snd" id="sb" aria-label="Geluidjes bij juist en fout antwoord"></button><svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
+<div class="seg" id="md" role="group" aria-label="Soort oefening"><button data-m="kies">Kiezen</button><button data-m="zelf">Zelf doen</button></div>
+<div class="seg" id="lv" role="group" aria-label="Niveau"></div>
+<p class="desc" id="desc"></p>
+<p class="score" id="score"></p>
+<div class="q" id="q"></div>
+<p class="ask" id="ask"></p>
+<div id="opts"></div>
+<p class="fb" id="fb" aria-live="polite"></p>
+<button class="act hide" id="next">Volgende</button>
+</main>
+<script>
+const NW=["twaalf","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf"];
+const MW={5:"vijf",10:"tien",20:"twintig",25:"vijfentwintig"};
+const LV=[[0],[0,15],[0,15,30],[0,15,30,45],[0,15,30,45,5,10,20,25],[0,15,30,45,5,10,20,25,35,40,50,55]];
+const DESC=["Het uur, met dagdeel","Kwart na erbij","Half erbij","Kwart voor erbij","5, 10, 20 en 25 na erbij","5, 10, 20 en 25 voor erbij"];
+const DD=["'s nachts","'s morgens","'s middags","'s avonds"];
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,"0"),$=id=>document.getElementById(id);
+const didx=h=>h<6?0:h<12?1:h<18?2:3,dagdeel=h=>DD[didx(h)];
+const pstr=m=>m==15?"kwart na":m==30?"half":m==45?"kwart voor":m<30?MW[m]+" na":MW[60-m]+" voor";
+function say({h,m}){const w=x=>NW[x%12];return "Het is "+(m==0?w(h)+" uur":pstr(m)+" "+w(m<30?h:h+1))+" "+dagdeel(h)}
+const dig=t=>pad(t.h)+":"+pad(t.m);
+const MOUTH='<svg class="mi" viewBox="0 0 40 28" aria-hidden="true"><path d="M2 14C9 5 15 6 20 8c5-2 11-3 18 6-7 9-13 12-18 12S9 23 2 14z" fill="#e06025"/><path d="M3 14c11 3 25 3 34 0" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+const CK='<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
+const MIC='<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const REC='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#c8352a" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="#c8352a"/></svg>';
+const STOP='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#c8352a" stroke-width="3"/><rect x="15" y="15" width="18" height="18" rx="3" fill="#c8352a"/></svg>';
+const R={mr:null,t:0,a:null};
+function stopRec(){clearTimeout(R.t);try{const m=R.mr;if(m&&m.state=="recording"){m.onstop=()=>m.stream.getTracks().forEach(x=>x.stop());m.stop()}if(R.a)R.a.pause()}catch(e){}R.mr=null}
+function rays(cx,cy,r1,r2,angs,c){return angs.map(a=>{const x=Math.PI*a/180;return `<line x1="${cx+Math.cos(x)*r1}" y1="${cy+Math.sin(x)*r1}" x2="${cx+Math.cos(x)*r2}" y2="${cy+Math.sin(x)*r2}" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`}).join("")}
+function dagIcon(h){const i=didx(h),sky=["#1f3b4d","#fdebd0","#d6edf3","#f3c9bd"][i],gr=["#0f2a38","#82ccb1","#82ccb1","#5a7d6e"][i];let x="";
+ if(i==0)x=[[14,10,1.3],[30,20,1.1],[44,8,1.4],[24,31,1],[10,26,1],[56,28,1.2],[34,34,1]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#fff"/>`).join("")+`<circle cx="62" cy="15" r="9" fill="#f6e7a8"/><circle cx="66" cy="12" r="8" fill="${sky}"/>`;
+ else if(i==1)x=rays(40,42,15,20,[-170,-140,-110,-80,-50,-20],"#f5921e")+`<circle cx="40" cy="42" r="12" fill="#f5921e"/>`;
+ else if(i==2)x=rays(40,18,13,18,[0,45,90,135,180,225,270,315],"#f7c600")+`<circle cx="40" cy="18" r="9" fill="#f7c600"/>`;
+ else x=`<circle cx="40" cy="33" r="9" fill="#c8352a"/>`;
+ return `<div class="ddw"><svg viewBox="0 0 80 56" role="img" aria-label="${dagdeel(h)}"><rect width="80" height="42" fill="${sky}"/>${x}<rect y="42" width="80" height="14" fill="${gr}"/></svg></div>`}
+function analog({h,m},ed){let t="";
+ for(let i=0;i<60;i++){const b=i%5==0;t+=`<line x1="100" y1="${b?10:12}" x2="100" y2="${b?20:16}" stroke="#333" stroke-width="${b?3:1}" transform="rotate(${i*6} 100 100)"/>`}
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6;t+=`<text x="${100+Math.sin(a)*74}" y="${100-Math.cos(a)*74+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#333" font-family="Calibri,Carlito,system-ui,sans-serif">${i}</text>`}
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="Analoge klok"${ed?' style="touch-action:none;cursor:pointer"':""}><circle cx="100" cy="100" r="94" fill="#fff" stroke="#056181" stroke-width="4"/>${t}<g class="hg" transform="rotate(${((h%12)+m/60)*30} 100 100)"><line x1="100" y1="100" x2="100" y2="52" stroke="#056181" stroke-width="7" stroke-linecap="round"/></g><g class="mg" transform="rotate(${m*6} 100 100)"><line x1="100" y1="100" x2="100" y2="28" stroke="#e06025" stroke-width="4.5" stroke-linecap="round"/></g><circle cx="100" cy="100" r="5" fill="#333"/></svg>`}
+let S;try{S=JSON.parse(localStorage.getItem("klok-alfa"))}catch(e){}
+let snd=!(S&&S.snd===false),lvl=(S&&S.lvl)||1,mode=(S&&S.mode)||"kies",good=0,total=0,cur=null,done=false,last=null;
+function save(){try{localStorage.setItem("klok-alfa",JSON.stringify({lvl,mode,snd}))}catch(e){}}
+let ac;
+function tone(f,t0,d,type,g){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.02);v.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(v);v.connect(ac.destination);o.start(t0);o.stop(t0+d+.05)}
+function beep(ok){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();const n=ac.currentTime;
+ if(ok)[523.25,659.25,783.99].forEach((f,i)=>tone(f,n+i*.11,.3,"sine",.18));else{tone(110,n,.35,"sawtooth",.1);tone(117,n,.35,"sawtooth",.1)}}catch(e){}}
+function sndUi(){const a='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>';$("sb").innerHTML=a+(snd?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<path d="M17 9l5 6M22 9l-5 6"/></svg>');$("sb").setAttribute("aria-pressed",snd)}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const r=$("fb").getBoundingClientRect(),cs=["#09b9bb","#056181","#82ccb1","#e06025","#f6d2c0"];
+ for(let i=0;i<14;i++){const e=document.createElement("span");e.className="shape s"+(i%3);e.style.cssText=`left:${r.left+r.width/2+(Math.random()-.5)*260}px;top:${r.top}px;--c:${pick(cs)};--dx:${(Math.random()-.5)*80}px;animation-delay:${Math.random()*.15}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}}
+function fx(ok,el){if(el){el.classList.remove("pop","shake");void el.offsetWidth;el.classList.add(ok?"pop":"shake")}if(ok)confetti()}
+function speak(txt,cb){try{const sp=speechSynthesis;sp.cancel();const u=new SpeechSynthesisUtterance(txt),vs=sp.getVoices();
+ const v=vs.find(v=>/^nl[-_]BE/i.test(v.lang))||vs.find(v=>/^nl/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang="nl-BE";u.rate=.85;if(cb){u.onend=cb;u.onerror=cb}sp.speak(u)}catch(e){cb&&cb()}}
+function showQ(t,qf){const q=$("q");
+ if(qf=="analog")q.innerHTML=analog(t)+dagIcon(t.h);
+ else if(qf=="digital")q.innerHTML=`<div class="dig">${dig(t)}</div>`;
+ else{q.innerHTML=`<button class="act sec" id="pl" aria-label="Luister">${MOUTH}Luister</button>`;
+  $("pl").onclick=()=>speak(say(t));setTimeout(()=>speak(say(t)),150)}}
+function reveal(){const st=$("st");if(st){st.classList.remove("hide");const tt=$("tt");tt&&tt.classList.add("hide")}}
+function finish(ok,extra,el){done=true;total++;if(ok)good++;const fb=$("fb");fb.className="fb "+(ok?"ok":"no");
+ fb.textContent=ok?"\u2713 Juist.":"Niet juist. "+(extra||"");beep(ok);fx(ok,el);reveal();score();$("next").classList.remove("hide");$("next").focus()}
+const key=(t,ai)=>ai?(t.h%12)*60+t.m:t.h*60+t.m;
+function mkOpts(t,ai){const L=LV[lvl-1],seen=new Set([key(t,ai)]),o=[t];let n=0;
+ while(o.length<4&&n++<300){const r=Math.random();let c;
+  if(!ai&&r<.15)c={h:(t.h+12)%24,m:t.m};else if(r<.45)c={h:t.h,m:pick(L)};else if(r<.75)c={h:rnd(24),m:t.m};else c={h:rnd(24),m:pick(L)};
+  const k=key(c,ai);if(!seen.has(k)){seen.add(k);o.push(c)}}
+ return shuffle(o)}
+function easy(t){const f=shuffle(["analog","digital","spoken"]),qf=f[0],af=f[1],ai=af=="analog";
+ $("ask").textContent="Welke klok past hierbij?";showQ(t,qf);
+ const g=$("opts");g.className="grid";g.innerHTML="";
+ mkOpts(t,ai).forEach((c,i)=>{const sp=af=="spoken",b=document.createElement(sp?"div":"button");
+  b.className="opt"+(af=="digital"?" dig":"")+(sp?" sp":"");b._t=c;
+  const choose=()=>{if(done)return;const ok=c===t;
+   [...g.children].forEach(x=>{if(x._t===t)x.classList.add("ok");else if(x===b)x.classList.add("no");x.querySelectorAll(".pk").forEach(y=>y.disabled=true);if(x.tagName=="BUTTON")x.disabled=true});
+   finish(ok,"Het juiste antwoord staat omlijnd.",b)};
+  if(sp){b.innerHTML=`<div class="num">${i+1}</div><div class="two"><button class="ic pl2" aria-label="Luister ${i+1}">${MOUTH}</button><button class="ic pk" aria-label="Kies ${i+1}">${CK}</button></div>`;
+   b.querySelector(".pl2").onclick=()=>speak(say(c));b.querySelector(".pk").onclick=choose}
+  else{b.innerHTML=af=="analog"?analog(c):dig(c);b.onclick=choose}
+  g.appendChild(b)})}
+function addChk(o,fn){const b=document.createElement("button");b.className="act";b.textContent="Controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
+const H={
+hands(t,o){o.innerHTML=`<div class="q" style="min-height:0">${analog({h:0,m:0},true)}</div><div class="seg" style="margin-top:12px"><button id="bb" aria-label="5 minuten terug">\u2212 5 min</button><button id="bf" aria-label="5 minuten vooruit">+ 5 min</button></div><p class="hint">Draai aan de lange wijzer. De korte wijzer draait vanzelf mee.</p>`;
+ const svg=o.querySelector("svg"),hg=svg.querySelector(".hg"),mg=svg.querySelector(".mg");let tot=0,drag=false;
+ const upd=()=>{hg.setAttribute("transform",`rotate(${tot*.5} 100 100)`);mg.setAttribute("transform",`rotate(${(tot%60)*6} 100 100)`)};
+ const move=d=>{if(done)return;tot=((tot+d)%720+720)%720;upd()};
+ const set=e=>{if(done)return;const r=svg.getBoundingClientRect(),a=(Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI+360)%360;
+  let d=(Math.round(a/30)*5)%60-(tot%60);if(d>30)d-=60;if(d<-30)d+=60;if(d)move(d)};
+ $("bb").onclick=()=>move(-5);$("bf").onclick=()=>move(5);
+ svg.onpointerdown=e=>{drag=true;svg.setPointerCapture(e.pointerId);set(e)};svg.onpointermove=e=>{if(drag)set(e)};svg.onpointerup=()=>drag=false;
+ addChk(o,b=>{const ok=tot==(t.h%12)*60+t.m;b.classList.add("hide");drag=false;$("bb").disabled=$("bf").disabled=true;finish(ok,"",$("q"));
+  if(!ok){const c=document.createElement("div");c.className="q";c.style.cssText="min-height:0;margin-top:12px";c.innerHTML=analog(t)+"<div>Zo hoort het.</div>";o.appendChild(c)}})},
+type(t,o,qf){o.innerHTML=`<div class="typ"><label>uur<input id="ih" inputmode="numeric" maxlength="2" autocomplete="off"></label><span aria-hidden="true">:</span><label>minuten<input id="im" inputmode="numeric" maxlength="2" autocomplete="off"></label></div><p class="hint">Schrijf in 24-uursnotatie, bv. 15:00.</p>`;
+ addChk(o,b=>{const h=$("ih").value,m=$("im").value;if(h===""||m===""){$("fb").className="fb no";$("fb").textContent="Vul uur en minuten in.";return}
+  const ok=(+m==t.m)&&+h==t.h;b.classList.add("hide");$("ih").disabled=$("im").disabled=true;finish(ok,"Juist is "+dig(t)+".",$("q"))})},
+record(t,o){o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label="Opnemen">${REC}</button><div class="hint" id="rl">Opnemen</div></div><div id="rr"></div><div class="two" id="rp" style="margin-top:12px"></div>`;
+ const rb=$("rb"),rl=$("rl");let url=null;
+ const ui=on=>{rb.classList.toggle("on",on);rb.innerHTML=on?STOP:REC;rb.setAttribute("aria-label",on?"Stop":"Opnemen");rl.textContent=on?"Stop":"Opnemen"};
+ const own=()=>{const a=new Audio(url);R.a=a;a.play().catch(()=>{})};
+ function ctl(){$("rp").innerHTML="";const b=document.createElement("button");b.className="act";b.textContent="Controle";$("rr").innerHTML="";$("rr").appendChild(b);
+  b.onclick=()=>{b.disabled=true;$("fb").textContent="";const a=new Audio(url);R.a=a;
+   const fin=()=>{b.disabled=false;$("next").classList.remove("hide");$("rp").innerHTML=`<button class="ic" id="r1" aria-label="Mijn opname">${MIC}</button><button class="ic" id="r2" aria-label="Voorbeeld">${MOUTH}</button>`;$("r1").onclick=own;$("r2").onclick=()=>speak(say(t))};
+   a.onended=a.onerror=()=>speak(say(t),fin);a.play().catch(()=>speak(say(t),fin))}}
+ rb.onclick=async()=>{try{speechSynthesis.cancel()}catch(e){}
+  if(R.mr&&R.mr.state=="recording"){R.mr.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(st),ch=[];R.mr=mr;
+   mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+   mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearTimeout(R.t);ui(false);if(!ch.length)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/mp4"}));ctl()};
+   mr.start();ui(true);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},8000)}
+  catch(e){$("fb").className="fb no";$("fb").textContent="Microfoon niet beschikbaar."}}}};
+function hard(t){const kind=pick(["hands","type","record"]);
+ const qf=kind=="hands"?pick(["digital","spoken"]):kind=="type"?pick(["analog","spoken"]):pick(["analog","digital"]);
+ $("ask").textContent=kind=="hands"?"Zet de wijzers goed.":kind=="type"?"Typ de digitale klok.":"Zeg de tijd.";
+ showQ(t,qf);const o=$("opts");o.className="";H[kind](t,o,qf)}
+function newQ(){stopRec();done=false;let t;do{t={h:rnd(24),m:pick(LV[lvl-1])}}while(last&&last.h==t.h&&last.m==t.m);last=t;
+ $("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");$("opts").innerHTML="";
+ mode=="kies"?easy(t):hard(t);score()}
+function score(){$("score").textContent=total?`Juist: ${good} van ${total}`:""}
+function setState(l,m){lvl=l;mode=m;good=0;total=0;last=null;save();
+ [...$("lv").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1==lvl));
+ [...$("md").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));$("desc").textContent=DESC[lvl-1];newQ()}
+for(let i=1;i<=6;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-label","Niveau "+i);b.onclick=()=>setState(i,mode);$("lv").appendChild(b)}
+[...$("md").children].forEach(b=>b.onclick=()=>setState(lvl,b.dataset.m));
+$("next").onclick=newQ;
+$("sb").onclick=()=>{snd=!snd;save();sndUi();if(snd)beep(true)};sndUi();
+try{speechSynthesis.getVoices()}catch(e){}
+setState(lvl,mode);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
