@@ -25,9 +25,11 @@ h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
 .seg button[aria-pressed=true]{background:var(--pet);color:#fff}
 .desc{color:var(--mute);font-size:.95rem;margin:8px 0 4px;min-height:1.4em}
 .score{color:var(--mute);font-size:.95rem;margin:0 0 8px;min-height:1.4em}
-.q{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;text-align:center;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.q svg{width:200px;height:200px}
-.dig{font-size:3.4rem;font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums}
+.q{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.q.q-analog{flex-direction:row;gap:14px;padding:10px 14px;min-height:0}
+.q.q-analog svg.cl{width:155px;height:155px}
+.q svg{width:165px;height:165px}
+.dig{font-size:2.5rem;font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums;line-height:1.1}
 .ask{margin:20px 0 10px;font-weight:700;color:var(--pet)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{min-height:84px;border:1px solid var(--pet);background:#fff;color:var(--ink);border-radius:6px;font:inherit;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -117,7 +119,7 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .q .sel svg.ct{width:46px;height:46px}
 
 .ill img.ico{width:170px;height:170px;border-radius:34px;display:block}
-.fbk img.fbimg{height:auto;border-radius:0;max-width:100%}
+.fbk img.fbmail{height:12px;width:auto;display:block;opacity:.92}
 
 .desc:empty{display:none}
 .fix{grid-column:1/-1}
@@ -130,7 +132,9 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .arw:active{background:#04445a}
 .pt{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 2px;color:var(--pet);font-weight:700;font-size:1.35rem}
 .pt svg{width:38px;height:54px;flex:none}
-.ill{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+#start{display:flex;flex-direction:column;min-height:calc(100dvh - 188px)}
+#start.hide{display:none}
+.ill{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0;margin-bottom:auto}
 .ill svg.cl{width:170px;height:170px}
 .dgt{background:#056181;color:#fff;font-size:2.6rem;font-weight:700;padding:14px 20px;border-radius:12px;font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
@@ -139,13 +143,24 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .fbk{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#aaa;font-size:1rem}
 .fbk img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
 @media(max-width:430px){.hr .shp{display:none}}
+
+.fbkw{margin-top:auto;padding-top:24px;padding-bottom:6px;display:flex;justify-content:center}
+.fbk{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:2px 0}
+.fbk img.fbav{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+.fbk .fbm{color:#d2d2d2}
+
+.fix,.q .fix,.grid .fix{grid-column:1/-1;margin-top:10px;border:2px solid #1b6b43;background:#eaf6ef;border-radius:6px;padding:8px 12px;text-align:center;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;color:#1b6b43}
+.fix .hint{margin:0;color:#1b6b43;font-size:.85rem}
+.fix .big,.fix .dig{line-height:1.05;color:#1b6b43!important;font-size:1.35rem!important}
+.fix svg.cl,.q .fix svg.cl{width:92px!important;height:92px!important}
+
 </style>
 </head>
 <body>
 <main>
 <header><h1>klok leren α</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
 <div class="menu" id="md"></div>
-<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20klok%20leren%20%CE%B1" aria-label="feedback sturen"><img class="fbimg" src="feedback.png" alt="feedback? mail: leraarjos1961@gmail.com" style="width:328px"></a></div></div>
+<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20klok%20leren%20%CE%B1" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
 <div id="ex" class="hide"><div class="seg" id="lv" role="group" aria-label="niveau"></div><p class="desc" id="desc"></p><p class="score" id="score"></p><div class="q" id="q"></div><p class="ask" id="ask"></p><div id="opts"></div><p class="fb" id="fb" aria-live="polite"></p><button class="act hide" id="next">volgende</button></div>
 </main>
 <script>
@@ -202,7 +217,8 @@ function showEx(){$("start").classList.add("hide");$("ex").classList.remove("hid
 $("hm").onclick=showStart;
 
 function showQ(t,qf){const q=$("q");
- if(qf=="analog")q.innerHTML=analog(t)+dagIcon(t.h);
+ q.classList.toggle("q-analog",qf=="analog");
+ if(qf=="analog")q.innerHTML=analog(t)+dagIcon(t.h)
  else if(qf=="digital")q.innerHTML=`<div class="dig">${dig(t)}</div>`;
  else{q.innerHTML=`<button class="act sec" id="pl" aria-label="luister">${EAR}luister</button>`+(ALFA?"":`<button class="link" id="tt">toon tekst</button><div class="say hide" id="st">${say(t)}</div>`);
   $("pl").onclick=()=>speak(say(t));if(!ALFA)$("tt").onclick=()=>{$("st").classList.remove("hide");$("tt").classList.add("hide")};setTimeout(()=>speak(say(t)),150)}}
@@ -230,8 +246,8 @@ function easy(t){const f=shuf(["analog","digital","spoken"]),qf=f[0],af=f[1],ai=
  opts.forEach((c,i)=>{const sp=ALFA&&af=="spoken",b=document.createElement(sp?"div":"button");
   b.className="opt"+(af=="digital"?" dig":"")+(sp?" sp":"");b._t=c;
   const choose=()=>{if(done)return;const ok=c===t;
-   [...g.children].forEach(x=>{if(x._t===t)x.classList.add("ok");else if(x===b)x.classList.add("no");x.querySelectorAll(".pk").forEach(y=>y.disabled=true);if(x.tagName=="BUTTON")x.disabled=true});
-   finish(ok,"",b);if(!ok)corr(g,t,af,ci)};
+   [...g.children].forEach(x=>{if(x._t===t)x.classList.add("ok");x.querySelectorAll(".pk").forEach(y=>y.disabled=true);if(x.tagName=="BUTTON")x.disabled=true});
+   finish(ok,"",b)};
   if(sp){b.innerHTML=`<div class="num">${i+1}</div><div class="two"><button class="ic pl2" aria-label="luister ${i+1}">${EAR}</button><button class="ic pk" aria-label="kies ${i+1}">${CK}</button></div>`;
    b.querySelector(".pl2").onclick=()=>speak(say(c));b.querySelector(".pk").onclick=choose}
   else{b.innerHTML=af=="analog"?analog(c):af=="digital"?dig(c):say(c);b.onclick=()=>{choose();if(af=="spoken")setTimeout(()=>speak(say(c)),snd?700:0)}}
@@ -257,7 +273,7 @@ type(t,o){o.innerHTML=`<div class="typ"><label>uur<input id="ih" inputmode="nume
   const ok=+m==t.m&&+h==t.h;b.classList.add("hide");$("ih").disabled=$("im").disabled=true;finish(ok,"",$("q"));
   if(!ok){const d=fixCard(o,`<div class="big" style="font-size:4.4rem">${dig(t)}</div>${EARB}`);d.querySelector("button").onclick=()=>speak(say(t))}})},
 words(t,o){const L=LV[lvl-1];
- o.innerHTML=`<div class="sent q" style="min-height:0">het is <select id="s1" aria-label="minuten"><option value="">kies</option>${L.map(m=>`<option value="${m}">${m?pstr(m):"–"}</option>`).join("")}</select> <select id="s2" aria-label="uur"><option value="">kies</option>${[1,2,3,4,5,6,7,8,9,10,11,12].map(v=>`<option value="${v}">${NW[v%12]}</option>`).join("")}</select> <span id="uu" class="hide">uur</span> <select id="s3" aria-label="dagdeel"><option value="">kies</option>${DD.map((d,i)=>`<option value="${i}">${d}</option>`).join("")}</select></div><p class="hint">Kies "–" voor een heel uur.</p>`;
+ o.innerHTML=`<div class="sent q" style="min-height:0"><span class="lbl">het is</span> <select id="s1" aria-label="minuten"><option value="">kies</option>${L.map(m=>`<option value="${m}">${m?pstr(m):"–"}</option>`).join("")}</select> <select id="s2" aria-label="uur"><option value="">kies</option>${[1,2,3,4,5,6,7,8,9,10,11,12].map(v=>`<option value="${v}">${NW[v%12]}</option>`).join("")}</select> <span id="uu" class="hide">uur</span> <select id="s3" aria-label="dagdeel"><option value="">kies</option>${DD.map((d,i)=>`<option value="${i}">${d}</option>`).join("")}</select></div><p class="hint">Kies "–" voor een heel uur.</p>`;
  $("s1").onchange=()=>$("uu").classList.toggle("hide",$("s1").value!=="0");
  addChk(o,b=>{const a=$("s1").value,h=$("s2").value,d=$("s3").value;if(a===""||h===""||d===""){$("fb").className="fb no";$("fb").textContent="Kies in elk menu een antwoord.";return}
   const m=+a,ok=m==t.m&&(+h)%12==(m<30?t.h:t.h+1)%12&&+d==didx(t.h);b.classList.add("hide");["s1","s2","s3"].forEach(i=>$(i).disabled=true);finish(ok,"",$("q"));
