@@ -39,6 +39,7 @@ h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
 .opt.no{border:3px solid var(--or);background:#fcebe2}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .act{min-height:52px;width:100%;margin-top:16px;border:0;border-radius:6px;background:var(--pet);color:#fff;font:inherit;font-weight:700}
+.act.chk{background:var(--mint);color:#1f3d32;border:1px solid #5aa88d}
 .act.sec{background:#fff;color:var(--pet);border:1px solid var(--pet);margin:0;width:auto;padding:0 20px}
 .link{background:none;border:0;color:var(--pet);font:inherit;text-decoration:underline;min-height:44px}
 .fb{min-height:1.5em;margin:14px 0 0;font-weight:700}
@@ -252,7 +253,7 @@ function easy(t){const f=shuf(["analog","digital","spoken"]),qf=f[0],af=f[1],ai=
    b.querySelector(".pl2").onclick=()=>speak(say(c));b.querySelector(".pk").onclick=choose}
   else{b.innerHTML=af=="analog"?analog(c):af=="digital"?dig(c):say(c);b.onclick=()=>{choose();if(af=="spoken")setTimeout(()=>speak(say(c)),snd?700:0)}}
   g.appendChild(b)})}
-function addChk(o,fn){const b=document.createElement("button");b.className="act";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
+function addChk(o,fn){const b=document.createElement("button");b.className="act chk";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
 const H={
 hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="terug">${CHEV("M15 5l-7 7 7 7")}</button><div class="q" style="min-height:0">${analog({h:0,m:0},true)}</div><button class="arw" id="bf" aria-label="verder">${CHEV("M9 5l7 7-7 7")}</button></div><p class="hint">Draai aan de lange wijzer. De korte wijzer draait vanzelf mee.</p>`;
  const svg=o.querySelector("svg.cl"),hg=svg.querySelector(".hg"),mg=svg.querySelector(".mg");let tot=0,drag=false;
@@ -282,7 +283,7 @@ record(t,o){o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label=
  const rb=$("rb"),rl=$("rl");let url=null;
  const ui=on=>{rb.classList.toggle("on",on);rb.innerHTML=on?STOP:REC;rb.setAttribute("aria-label",on?"stop":"opnemen");rl.textContent=on?"stop":"opnemen"};
  const own=()=>{const a=new Audio(url);R.a=a;a.play().catch(()=>{})};
- function ctl(){$("rp").innerHTML="";const b=document.createElement("button");b.className="act";b.textContent="controle";$("rr").innerHTML="";$("rr").appendChild(b);
+ function ctl(){$("rp").innerHTML="";const b=document.createElement("button");b.className="act chk";b.textContent="controle";$("rr").innerHTML="";$("rr").appendChild(b);
   b.onclick=()=>{b.disabled=true;$("fb").textContent="";const a=new Audio(url);R.a=a;
    const fin=()=>{b.disabled=false;$("next").classList.remove("hide");$("rp").innerHTML=`<button class="ic" id="r1" aria-label="mijn opname">${MIC}</button><button class="ic" id="r2" aria-label="voorbeeld">${EAR}</button>`;$("r1").onclick=own;$("r2").onclick=()=>speak(say(t))};
    a.onended=a.onerror=()=>speak(say(t),fin);a.play().catch(()=>speak(say(t),fin))}}
