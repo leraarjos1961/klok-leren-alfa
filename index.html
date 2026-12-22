@@ -2,12 +2,12 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<title>klok leren α</title>
+<title>klok α</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="klok leren α">
+<meta name="apple-mobile-web-app-title" content="klok α">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -159,9 +159,9 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 </head>
 <body>
 <main>
-<header><h1>klok leren α</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
+<header><h1>klok α</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
 <div class="menu" id="md"></div>
-<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20klok%20leren%20%CE%B1" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
+<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20klok%20%CE%B1" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
 <div id="ex" class="hide"><div class="seg" id="lv" role="group" aria-label="niveau"></div><p class="desc" id="desc"></p><p class="score" id="score"></p><div class="q" id="q"></div><p class="ask" id="ask"></p><div id="opts"></div><p class="fb" id="fb" aria-live="polite"></p><button class="act hide" id="next">volgende</button></div>
 </main>
 <script>
@@ -255,7 +255,7 @@ function easy(t){const f=shuf(["analog","digital","spoken"]),qf=f[0],af=f[1],ai=
   g.appendChild(b)})}
 function addChk(o,fn){const b=document.createElement("button");b.className="act chk";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
 const H={
-hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="terug">${CHEV("M15 5l-7 7 7 7")}</button><div class="q" style="min-height:0">${analog({h:0,m:0},true)}</div><button class="arw" id="bf" aria-label="verder">${CHEV("M9 5l7 7-7 7")}</button></div><p class="hint">Draai aan de lange wijzer. De korte wijzer draait vanzelf mee.</p>`;
+hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="terug">${CHEV("M15 5l-7 7 7 7")}</button><div class="q" style="min-height:0">${analog({h:0,m:0},true)}</div><button class="arw" id="bf" aria-label="verder">${CHEV("M9 5l7 7-7 7")}</button></div>`;
  const svg=o.querySelector("svg.cl"),hg=svg.querySelector(".hg"),mg=svg.querySelector(".mg");let tot=0,drag=false;
  const upd=()=>{hg.setAttribute("transform",`rotate(${tot*.5} 100 100)`);mg.setAttribute("transform",`rotate(${(tot%60)*6} 100 100)`)};
  const move=d=>{if(done)return;tot=((tot+d)%720+720)%720;upd()};
@@ -269,7 +269,7 @@ hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="
  svg.addEventListener("pointerdown",e=>{drag=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}set(e)});svg.addEventListener("pointermove",e=>{if(drag)set(e)});svg.addEventListener("pointerup",()=>drag=false);
  addChk(o,b=>{const ok=tot==(t.h%12)*60+t.m;b.classList.add("hide");drag=false;$("bb").disabled=$("bf").disabled=true;finish(ok,"",$("q"));
   if(!ok){const d=fixCard(o,`${analog(t)}<div class="big" style="font-size:2.6rem">${dig(t)}</div>`)}})},
-type(t,o){o.innerHTML=`<div class="typ"><label>uur<input id="ih" inputmode="numeric" maxlength="2" autocomplete="off"></label><span aria-hidden="true">:</span><label>minuten<input id="im" inputmode="numeric" maxlength="2" autocomplete="off"></label></div><p class="hint">Schrijf in 24-uursnotatie, bv. 15:00.</p>`;
+type(t,o){o.innerHTML=`<div class="typ"><label>uur<input id="ih" inputmode="numeric" maxlength="2" autocomplete="off"></label><span aria-hidden="true">:</span><label>minuten<input id="im" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>`;
  addChk(o,b=>{const h=$("ih").value,m=$("im").value;if(h===""||m===""){$("fb").className="fb no";$("fb").textContent="Vul uur en minuten in.";return}
   const ok=+m==t.m&&+h==t.h;b.classList.add("hide");$("ih").disabled=$("im").disabled=true;finish(ok,"",$("q"));
   if(!ok){const d=fixCard(o,`<div class="big" style="font-size:4.4rem">${dig(t)}</div>${EARB}`);d.querySelector("button").onclick=()=>speak(say(t))}})},
