@@ -2,12 +2,12 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<title>cijfers leren</title>
+<title>klok α</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="cijfers leren">
+<meta name="apple-mobile-web-app-title" content="klok α">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -16,19 +16,21 @@
 :root{color-scheme:light;--ink:#333;--mute:#666;--line:#ccc;--pet:#056181;--teal:#09b9bb;--mint:#82ccb1;--or:#e06025;--peach:#f6d2c0;box-sizing:border-box}
 *,*:before,*:after{box-sizing:inherit}
 html,body{margin:0;background:#fff;color:var(--ink);font:20px/1.45 Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-body{padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 12px)}
+body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
 main{max-width:520px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--teal);margin:10px 0 10px;padding-bottom:6px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--teal);margin:18px 0 16px;padding-bottom:8px}
 h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
-.seg{display:flex;gap:6px;margin:0 0 6px}
-.seg button{flex:1;min-height:40px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:6px;font:inherit;font-weight:700}
+.seg{display:flex;gap:8px;margin:0 0 8px}
+.seg button{flex:1;min-height:48px;border:1px solid var(--pet);background:#fff;color:var(--pet);border-radius:6px;font:inherit;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--pet);color:#fff}
-.desc{color:var(--mute);font-size:.9rem;margin:4px 0 2px;min-height:1.2em}
-.score{color:var(--mute);font-size:.9rem;margin:0 0 6px;min-height:1.2em}
-.q{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-align:center;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.q svg{width:200px;height:200px}
-.dig{font-size:3.4rem;font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums}
-.ask{margin:10px 0 6px;font-weight:700;color:var(--pet)}
+.desc{color:var(--mute);font-size:.95rem;margin:8px 0 4px;min-height:1.4em}
+.score{color:var(--mute);font-size:.95rem;margin:0 0 8px;min-height:1.4em}
+.q{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.q.q-analog{flex-direction:row;gap:14px;padding:10px 14px;min-height:0}
+.q.q-analog svg.cl{width:155px;height:155px}
+.q svg{width:165px;height:165px}
+.dig{font-size:2.5rem;font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums;line-height:1.1}
+.ask{margin:20px 0 10px;font-weight:700;color:var(--pet)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{min-height:84px;border:1px solid var(--pet);background:#fff;color:var(--ink);border-radius:6px;font:inherit;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
 .opt svg{width:110px;height:110px}
@@ -36,11 +38,11 @@ h1{font-size:1.3rem;font-weight:700;color:var(--pet);margin:0}
 .opt.ok,.good{border:3px solid var(--pet);background:#e7f5ef}
 .opt.no{border:3px solid var(--or);background:#fcebe2}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.act{min-height:46px;width:100%;margin-top:10px;border:0;border-radius:6px;background:var(--pet);color:#fff;font:inherit;font-weight:700}
+.act{min-height:52px;width:100%;margin-top:16px;border:0;border-radius:6px;background:var(--pet);color:#fff;font:inherit;font-weight:700}
 .act.chk{background:var(--mint);color:#1f3d32;border:1px solid #5aa88d}
 .act.sec{background:#fff;color:var(--pet);border:1px solid var(--pet);margin:0;width:auto;padding:0 20px}
 .link{background:none;border:0;color:var(--pet);font:inherit;text-decoration:underline;min-height:44px}
-.fb{min-height:1.3em;margin:8px 0 0;font-weight:700}
+.fb{min-height:1.5em;margin:14px 0 0;font-weight:700}
 .fb.ok{color:var(--pet)}.fb.no{color:#b34a14}
 .hide{display:none}
 .say{font-size:1.2rem}
@@ -73,16 +75,16 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .two{display:flex;gap:10px;justify-content:center}
 .ic{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:62px;border:1px solid var(--pet);border-radius:6px;background:#fff;color:var(--pet);padding:0 12px}
 .ic:disabled{opacity:.45}
-.rec{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rec{display:flex;flex-direction:column;align-items:center;gap:4px}
 .rb{border:0;background:none;padding:0}
-.rb svg{width:64px;height:64px}
+.rb svg{width:84px;height:84px}
 .rb.on svg{animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.rb.on svg{animation:none}}
 .big{font-weight:700;color:var(--pet);font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1}
-.nin{width:100%;max-width:340px;font-size:1.9rem;text-align:center;min-height:50px;letter-spacing:.04em}
-.fix{margin-top:8px;border:2px solid #1b6b43;background:#eef8f2;border-radius:6px;padding:8px 12px;text-align:center;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;color:#1b6b43}
-.fix .hint{margin:0;color:#1b6b43;font-size:.85rem}
+.nin{width:100%;max-width:340px;font-size:2.2rem;text-align:center;min-height:64px;letter-spacing:.04em}
+.fix{margin-top:16px;border:3px solid var(--pet);background:#e7f5ef;border-radius:6px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.fix .hint{margin:0}
 .dot{color:#c8c8c8;font-weight:400}
 .un{font-size:.42em;font-weight:700;color:var(--mute)}
 .un2{font-size:1.4rem;font-weight:700;color:var(--mute)}
@@ -117,10 +119,13 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .q .sel svg.ar{width:36px;height:20px}
 .q .sel svg.ct{width:46px;height:46px}
 
+.ill img.ico{width:170px;height:170px;border-radius:34px;display:block}
+.fbk img.fbmail{height:12px;width:auto;display:block;opacity:.92}
+
 .desc:empty{display:none}
 .fix{grid-column:1/-1}
 .fix svg.cl,.q .fix svg.cl{width:200px;height:200px}
-.fix .big{line-height:1.05;color:#1b6b43;font-size:1.45rem!important}
+.fix .big{line-height:1.15}
 .hw{display:flex;align-items:center;justify-content:center;gap:8px}
 .hw .q{flex:1;padding:10px}
 .arw{width:56px;height:56px;border-radius:50%;border:0;background:var(--pet);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -128,7 +133,7 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .arw:active{background:#04445a}
 .pt{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 2px;color:var(--pet);font-weight:700;font-size:1.35rem}
 .pt svg{width:38px;height:54px;flex:none}
-#start{display:flex;flex-direction:column;min-height:calc(100dvh - 268px)}
+#start{display:flex;flex-direction:column;min-height:calc(100dvh - 188px)}
 #start.hide{display:none}
 .ill{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0;margin-bottom:auto}
 .ill svg.cl{width:170px;height:170px}
@@ -140,59 +145,62 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .fbk img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
 @media(max-width:430px){.hr .shp{display:none}}
 
-.ill img.ico{width:170px;height:170px;border-radius:34px;display:block}
-.fbk img.fbmail{height:12px;width:auto;display:block;opacity:.92}
-
 .fbkw{margin-top:auto;padding-top:24px;padding-bottom:6px;display:flex;justify-content:center}
 .fbk{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:2px 0}
 .fbk img.fbav{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
 .fbk .fbm{color:#d2d2d2}
-.mb.wide{grid-column:1/-1;min-height:64px;flex-direction:row;gap:14px}
-.q svg.rij{width:calc(100% + 20px);height:auto;margin:0 -10px}
+
+.fix,.q .fix,.grid .fix{grid-column:1/-1;margin-top:10px;border:2px solid #1b6b43;background:#eaf6ef;border-radius:6px;padding:8px 12px;text-align:center;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;color:#1b6b43}
+.fix .hint{margin:0;color:#1b6b43;font-size:.85rem}
+.fix .big,.fix .dig{line-height:1.05;color:#1b6b43!important;font-size:1.35rem!important}
+.fix svg.cl,.q .fix svg.cl{width:92px!important;height:92px!important}
+
 </style>
 </head>
 <body>
 <main>
-<header><h1>cijfers leren</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
+<header><h1>klok α</h1><div class="hr"><button class="snd" id="hm" aria-label="startscherm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button class="snd" id="sb" aria-label="geluidjes bij juist en fout antwoord"></button><svg class="shp" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="none" stroke="#09b9bb" stroke-width="5"/><rect x="26" y="5" width="14" height="14" fill="#056181"/><path d="M46 20a9 9 0 0 1 18 0z" fill="#e06025"/></svg></div></header>
 <div class="menu" id="md"></div>
-<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20cijfers%20leren" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
+<div id="start"><div class="pt"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4L5 24h10v28h10V24h10z" fill="#82ccb1" stroke="#82ccb1" stroke-width="4" stroke-linejoin="round"/></svg><span>kies je oefening</span></div><div class="ill" id="ill"><img class="ico" src="icon-512.png" alt=""></div><div class="fbkw"><a class="fbk" href="mailto:leraarjos1961@gmail.com?subject=feedback%20klok%20%CE%B1" aria-label="feedback sturen"><img class="fbav" src="avatar-mono.png" alt="" width="30" height="30"><img class="fbmail" src="email-fbk.png" alt="leraarjos1961@gmail.com"></a></div></div>
 <div id="ex" class="hide"><div class="seg" id="lv" role="group" aria-label="niveau"></div><p class="desc" id="desc"></p><p class="score" id="score"></p><div class="q" id="q"></div><p class="ask" id="ask"></p><div id="opts"></div><p class="fb" id="fb" aria-live="polite"></p><button class="act hide" id="next">volgende</button></div>
 </main>
 <script>
-const U=["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"];
-const T=["","","twintig","dertig","veertig","vijftig","zestig","zeventig","tachtig","negentig"];
-const DESC=["0 – 12","0 – 31","10 – 100","101 – 1.000","1.001 – 1.000.000","1.000.000 – 100.000.000 · 12,75"];
+const ALFA=true,KEY="klok-alfa";
+const NW=["twaalf","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf"];
+const MW={5:"vijf",10:"tien",20:"twintig",25:"vijfentwintig"};
+const LV=[[0],[0,15],[0,15,30],[0,15,30,45],[0,15,30,45,5,10,20,25],[0,15,30,45,5,10,20,25,35,40,50,55]];
+const DESC=["het uur, met dagdeel","kwart na erbij","half erbij","kwart voor erbij","5, 10, 20 en 25 na erbij","5, 10, 20 en 25 voor erbij"];
+const DD=["'s nachts","'s morgens","'s middags","'s avonds"];
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],$=id=>document.getElementById(id);
-function w99(n,c){if(n<20)return n==1&&c?"een":U[n];const t=(n/10)|0,u=n%10;if(!u)return T[t];return (u==1?"een":U[u])+(u==2||u==3?"ën":"en")+T[t]}
-function w999(n,c){const h=(n/100)|0,r=n%100;if(!h)return w99(r,c);const hp=h==1?"honderd":U[h]+"honderd";
- if(!r)return hp;return hp+(r<10?" en "+U[r]:w99(r,1))}
-function parts(n){const mi=(n/1e6)|0,th=((n%1e6)/1000)|0,r=n%1000,a=[];
- if(mi)a.push((mi==1?"één":w999(mi))+" miljoen");
- if(th)a.push(th==1?"duizend":w999(th,1)+"duizend");
- if(r)a.push(w999(r,!!(mi||th)));
- return a}
-const words=n=>parts(n).join(" ");
-const decW=d=>d.length==1?U[+d]:d[0]=="0"?"nul "+U[+d[1]]:w99(+d);
-function spoken(x){if(x.dec===undefined){const n=x.n,mi=(n/1e6)|0,th=((n%1e6)/1000)|0,r=n%1000,a=[];
- if(mi)a.push((mi==1?"één":w999(mi))+" miljoen");
- if(th)a.push(th==1?"duizend":w999(th,1)+"duizend");
- if(r){if((mi||th)&&r<10)a.push(a.pop()+" en "+U[r]);else a.push(w999(r))}
- if(!n)return "nul";
- return a.join(", ")}return (x.i==1?"één":w999(x.i))+", komma, "+decW(x.dec)}
-const fmtH=n=>fmt(n).replace(/\./g,'<span class="dot">.</span>');
-function bigHtml(x,c){if(x.dec!==undefined)return `<div class="big" style="font-size:${c?1.6:3.1}rem">${x.i},${x.dec}</div>`;
- const len=fmt(x.n).length,z=c?1.6:(len>9?2.2:len>6?2.6:3.1);return `<div class="big" style="font-size:${z}rem">${fmtH(x.n)}</div>`}
-const key=x=>x.dec!==undefined?x.i+","+x.dec:x.n;
-const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,"0");
+const didx=h=>h<6?0:h<12?1:h<18?2:3,dagdeel=h=>DD[didx(h)];
+const pstr=m=>m==15?"kwart na":m==30?"half":m==45?"kwart voor":m<30?MW[m]+" na":MW[60-m]+" voor";
+function say({h,m}){const w=x=>NW[x%12];return "het is "+(m==0?w(h)+" uur":pstr(m)+" "+w(m<30?h:h+1))+" "+dagdeel(h)}
+const dig=t=>pad(t.h)+":"+pad(t.m);
 const EAR='<svg class="mi" viewBox="0 0 32 40" aria-hidden="true"><path d="M15 2C7 2 3 8 3 15c0 5 2 7 4 10 2 3 1 8 6 11 4 3 10 0 10-6 0-4-4-5-4-9 0-3 2-4 2-8C21 6 19 2 15 2z" fill="#f4a0b9"/><path d="M14 10c-4 0-6 3-5 7 1 3 3 4 4 7" fill="none" stroke="#dc6a8d" stroke-width="2.6" stroke-linecap="round"/><path d="M26 11q3 5 0 10M29 8q5 8 0 16" fill="none" stroke="#f4a0b9" stroke-width="2.2" stroke-linecap="round"/></svg>';
-const CK='<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
 const MIC='<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const CK='<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
 const REC='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#c8352a" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="#c8352a"/></svg>';
 const STOP='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#c8352a" stroke-width="3"/><rect x="15" y="15" width="18" height="18" rx="3" fill="#c8352a"/></svg>';
-let S;try{S=JSON.parse(localStorage.getItem("cijfers-alfa"))}catch(e){}
-let snd=!(S&&S.snd===false),lvl=(S&&S.lvl)||1,mode=(S&&S.mode)||"lezen",good=0,total=0,done=false,last=null;
+const CHEV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const SM='<circle cx="32" cy="20" r="16"/><circle cx="26" cy="15" r="2" fill="#fff" stroke="none"/><circle cx="38" cy="15" r="2" fill="#fff" stroke="none"/>';
+const MODES=[["kies","kiezen",SM+'<path d="M23 24q9 9 18 0"/>'],["zelf","zelf doen",SM+'<path d="M24 27h16"/>']];
+function rays(cx,cy,r1,r2,angs,c){return angs.map(a=>{const x=Math.PI*a/180;return `<line x1="${cx+Math.cos(x)*r1}" y1="${cy+Math.sin(x)*r1}" x2="${cx+Math.cos(x)*r2}" y2="${cy+Math.sin(x)*r2}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`}).join("")}
+function analog({h,m},ed){let t="";
+ for(let i=0;i<60;i++){const b=i%5==0;t+=`<line x1="100" y1="${b?10:9}" x2="100" y2="${b?19:14}" stroke="#333" stroke-width="${b?3:1.2}" transform="rotate(${i*6} 100 100)"/>`}
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6,x=100+Math.sin(a)*62,y=100-Math.cos(a)*62;t+=`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="700" fill="#333" font-family="Calibri,Carlito,system-ui,sans-serif">${i}</text>`}
+ return `<svg class="cl" viewBox="0 0 200 200" role="img" aria-label="analoge klok"${ed?' style="touch-action:none;cursor:pointer"':""}><circle cx="100" cy="100" r="94" fill="#fff" stroke="#056181" stroke-width="4"/>${t}<g class="hg" transform="rotate(${((h%12)+m/60)*30} 100 100)"><line x1="100" y1="100" x2="100" y2="58" stroke="#e5501f" stroke-width="8" stroke-linecap="round"/></g><g class="mg" transform="rotate(${m*6} 100 100)"><line x1="100" y1="100" x2="100" y2="30" stroke="#056181" stroke-width="5" stroke-linecap="round"/></g><circle cx="100" cy="100" r="6" fill="#333"/></svg>`}
+function dagIcon(h){const i=didx(h),sky=["#1f3b4d","#fdebd0","#d6edf3","#f3c9bd"][i],gr=["#0f2a38","#82ccb1","#82ccb1","#5a7d6e"][i];let x="";
+ if(i==0)x=[[12,12,1.4],[26,28,1.1],[52,10,1.5],[66,30,1.2],[18,36,1],[70,18,1.1],[8,26,1]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#fff"/>`).join("")+`<circle cx="40" cy="24" r="12" fill="#f6e7a8"/><circle cx="46" cy="20" r="10.5" fill="${sky}"/>`;
+ else if(i==1)x=`<circle cx="40" cy="42" r="19" fill="#f5921e" opacity=".25"/>`+rays(40,42,16,21,[-170,-140,-110,-80,-50,-20],"#f5921e")+`<circle cx="40" cy="42" r="12" fill="#f5921e"/>`;
+ else if(i==2)x=`<circle cx="40" cy="22" r="19" fill="#f7c600" opacity=".25"/>`+rays(40,22,16,21,[0,45,90,135,180,225,270,315],"#f7c600")+`<circle cx="40" cy="22" r="12" fill="#f7c600"/>`;
+ else x=`<circle cx="40" cy="36" r="19" fill="#c8352a" opacity=".22"/><circle cx="40" cy="36" r="12" fill="#c8352a"/>`;
+ return `<div class="ddw"><svg viewBox="0 0 80 56" role="img" aria-label="${dagdeel(h)}"><rect width="80" height="42" fill="${sky}"/>${x}<rect y="42" width="80" height="14" fill="${gr}"/></svg>${ALFA?"":`<span>${dagdeel(h)}</span>`}</div>`}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+let snd=!(S&&S.snd===false),lvl=Math.min(6,(S&&S.lvl)||1),mode=(S&&(S.mode=="kies"||S.mode=="zelf")&&S.mode)||"kies",good=0,total=0,done=false,last=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({lvl,mode,snd}))}catch(e){}}
 const R={mr:null,t:0,a:null};
-function save(){try{localStorage.setItem("cijfers-alfa",JSON.stringify({lvl,mode,snd}))}catch(e){}}
 function stopRec(){clearTimeout(R.t);try{const m=R.mr;if(m&&m.state=="recording"){m.onstop=()=>m.stream.getTracks().forEach(x=>x.stop());m.stop()}if(R.a)R.a.pause()}catch(e){}R.mr=null}
 let ac;
 function tone(f,t0,d,type,g){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.02);v.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(v);v.connect(ac.destination);o.start(t0);o.stop(t0+d+.05)}
@@ -202,156 +210,109 @@ function sndUi(){const a='<svg width="24" height="24" viewBox="0 0 24 24" fill="
 function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const r=$("fb").getBoundingClientRect(),cs=["#09b9bb","#056181","#82ccb1","#e06025","#f6d2c0"];
  for(let i=0;i<14;i++){const e=document.createElement("span");e.className="shape s"+(i%3);e.style.cssText=`left:${r.left+r.width/2+(Math.random()-.5)*260}px;top:${r.top}px;--c:${pick(cs)};--dx:${(Math.random()-.5)*80}px;animation-delay:${Math.random()*.15}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}}
 function fx(ok,el){if(el){el.classList.remove("pop","shake");void el.offsetWidth;el.classList.add(ok?"pop":"shake")}if(ok)confetti()}
-function speak(txt,cb,rate){try{const sp=speechSynthesis;sp.cancel();const u=new SpeechSynthesisUtterance(txt),vs=sp.getVoices();
- const v=vs.find(v=>/^nl[-_]BE/i.test(v.lang))||vs.find(v=>/^nl/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang="nl-BE";u.rate=rate||.5;if(cb){u.onend=cb;u.onerror=cb}sp.speak(u)}catch(e){cb&&cb()}}
-function g0(){const r=Math.random();
- if(lvl==1)return rnd(13);if(lvl==2)return rnd(32);if(lvl==3)return 10+rnd(91);
- if(lvl==4)return 101+rnd(900);
- if(lvl==5){const d=pick([4,5,6]);return d==4?1001+rnd(8999):d==5?1e4+rnd(9e4):1e5+rnd(9e5)}
- return (r<.5?1+rnd(20):21+rnd(80))*1e6}
-function g1(){if(lvl<6)return {n:g0()};const r=Math.random();
- if(r<.5)return {n:(Math.random()<.6?1+rnd(20):21+rnd(79))*1e6};
- const q=Math.random(),i=q<.1?0:q<.4?1+rnd(20):q<.7?21+rnd(79):100+rnd(900);
- return {i,dec:Math.random()<.4?String(1+rnd(9)):rnd(10)+""+(1+rnd(9))}}
-function gen(){let x;do{x=g1()}while(last&&key(x)==key(last));return last=x}
+function speak(txt,cb){try{const sp=speechSynthesis;sp.cancel();const u=new SpeechSynthesisUtterance(txt),vs=sp.getVoices();
+ const v=vs.find(v=>/^nl[-_]BE/i.test(v.lang))||vs.find(v=>/^nl/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang="nl-BE";u.rate=.85;if(cb){u.onend=cb;u.onerror=cb}sp.speak(u)}catch(e){cb&&cb()}}
+function showStart(){try{if(typeof stopRec=="function")stopRec();speechSynthesis.cancel()}catch(e){}
+ $("ex").classList.add("hide");$("start").classList.remove("hide");[...$("md").children].forEach(b=>b.setAttribute("aria-pressed","false"))}
+function showEx(){$("start").classList.add("hide");$("ex").classList.remove("hide")}
+$("hm").onclick=showStart;
+
+function showQ(t,qf){const q=$("q");
+ q.classList.toggle("q-analog",qf=="analog");
+ if(qf=="analog")q.innerHTML=analog(t)+dagIcon(t.h)
+ else if(qf=="digital")q.innerHTML=`<div class="dig">${dig(t)}</div>`;
+ else{q.innerHTML=`<button class="act sec" id="pl" aria-label="luister">${EAR}luister</button>`+(ALFA?"":`<button class="link" id="tt">toon tekst</button><div class="say hide" id="st">${say(t)}</div>`);
+  $("pl").onclick=()=>speak(say(t));if(!ALFA)$("tt").onclick=()=>{$("st").classList.remove("hide");$("tt").classList.add("hide")};setTimeout(()=>speak(say(t)),150)}}
+function reveal(){const st=$("st");if(st){st.classList.remove("hide");const tt=$("tt");tt&&tt.classList.add("hide")}}
 function finish(ok,extra,el){done=true;total++;if(ok)good++;const fb=$("fb");fb.className="fb "+(ok?"ok":"no");
- fb.textContent=ok?"\u2713 Juist.":"Niet juist. "+(extra||"");beep(ok);fx(ok,el);score();$("next").classList.remove("hide");$("next").focus()}
+ fb.textContent=ok?"\u2713 Juist.":"Niet juist. "+(extra||"");beep(ok);fx(ok,el);reveal();score();$("next").classList.remove("hide");$("next").focus()}
+function fixCard(o,inner){const d=document.createElement("div");d.className="fix";d.innerHTML=`<div class="hint">juist is</div>${inner}`;o.appendChild(d);d.scrollIntoView({block:"nearest",behavior:"smooth"});return d}
+const EARB=`<button class="ic" aria-label="luister">${EAR}</button>`;
+const key=(t,ai)=>ai?(t.h%12)*60+t.m:t.h*60+t.m;
+function mkOpts(t,ai){const L=LV[lvl-1],seen=new Set([key(t,ai)]),o=[t];let n=0;
+ while(o.length<4&&n++<300){const r=Math.random();let c;
+  if(!ai&&r<.15)c={h:(t.h+12)%24,m:t.m};else if(r<.45)c={h:t.h,m:pick(L)};else if(r<.75)c={h:rnd(24),m:t.m};else c={h:rnd(24),m:pick(L)};
+  const k=key(c,ai);if(!seen.has(k)){seen.add(k);o.push(c)}}
+ return shuf(o)}
+function corr(g,t,af,ci){let inner;
+ if(af=="analog")inner=`${analog(t)}<div class="big" style="font-size:2.6rem">${dig(t)}</div>`;
+ else if(af=="digital")inner=`<div class="big" style="font-size:4.4rem">${dig(t)}</div>`;
+ else if(ALFA)inner=`<div class="big" style="font-size:4.4rem">${ci+1}</div>${EARB}`;
+ else inner=`<div class="big" style="font-size:1.8rem">${say(t)}</div>${EARB}`;
+ const d=fixCard(g,inner),b=d.querySelector("button");if(b)b.onclick=()=>speak(say(t))}
+function easy(t){const f=shuf(["analog","digital","spoken"]),qf=f[0],af=f[1],ai=af=="analog";
+ $("ask").textContent="welke klok past hierbij?";showQ(t,qf);
+ const g=$("opts");g.className="grid";g.innerHTML="";
+ const opts=mkOpts(t,ai),ci=opts.indexOf(t);
+ opts.forEach((c,i)=>{const sp=ALFA&&af=="spoken",b=document.createElement(sp?"div":"button");
+  b.className="opt"+(af=="digital"?" dig":"")+(sp?" sp":"");b._t=c;
+  const choose=()=>{if(done)return;const ok=c===t;
+   [...g.children].forEach(x=>{if(x._t===t)x.classList.add("ok");x.querySelectorAll(".pk").forEach(y=>y.disabled=true);if(x.tagName=="BUTTON")x.disabled=true});
+   finish(ok,"",b)};
+  if(sp){b.innerHTML=`<div class="num">${i+1}</div><div class="two"><button class="ic pl2" aria-label="luister ${i+1}">${EAR}</button><button class="ic pk" aria-label="kies ${i+1}">${CK}</button></div>`;
+   b.querySelector(".pl2").onclick=()=>speak(say(c));b.querySelector(".pk").onclick=choose}
+  else{b.innerHTML=af=="analog"?analog(c):af=="digital"?dig(c):say(c);b.onclick=()=>{choose();if(af=="spoken")setTimeout(()=>speak(say(c)),snd?700:0)}}
+  g.appendChild(b)})}
 function addChk(o,fn){const b=document.createElement("button");b.className="act chk";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
-function lezen(n){$("q").innerHTML=bigHtml(n);
- $("ask").textContent="Lees het getal.";const o=$("opts");
- o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label="Opnemen">${REC}</button><div class="hint" id="rl">opnemen</div></div><div id="rr"></div><div class="two" id="rp" style="margin-top:12px"></div>`;
+const H={
+hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="terug">${CHEV("M15 5l-7 7 7 7")}</button><div class="q" style="min-height:0">${analog({h:0,m:0},true)}</div><button class="arw" id="bf" aria-label="verder">${CHEV("M9 5l7 7-7 7")}</button></div>`;
+ const svg=o.querySelector("svg.cl"),hg=svg.querySelector(".hg"),mg=svg.querySelector(".mg");let tot=0,drag=false;
+ const upd=()=>{hg.setAttribute("transform",`rotate(${tot*.5} 100 100)`);mg.setAttribute("transform",`rotate(${(tot%60)*6} 100 100)`)};
+ const move=d=>{if(done)return;tot=((tot+d)%720+720)%720;upd()};
+ const set=e=>{if(done)return;const r=svg.getBoundingClientRect(),a=(Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI+360)%360;
+  let d=(Math.round(a/30)*5)%60-(tot%60);if(d>30)d-=60;if(d<-30)d+=60;if(d)move(d)};
+ const hold=(btn,d)=>{let t1,t2;const stop=()=>{clearTimeout(t1);clearInterval(t2)};
+  btn.addEventListener("pointerdown",e=>{e.preventDefault();stop();move(d);t1=setTimeout(()=>{t2=setInterval(()=>move(d),60)},400)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,stop));
+  btn.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();move(d)}});btn.addEventListener("contextmenu",e=>e.preventDefault())};
+ hold($("bb"),-5);hold($("bf"),5);
+ svg.addEventListener("pointerdown",e=>{drag=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}set(e)});svg.addEventListener("pointermove",e=>{if(drag)set(e)});svg.addEventListener("pointerup",()=>drag=false);
+ addChk(o,b=>{const ok=tot==(t.h%12)*60+t.m;b.classList.add("hide");drag=false;$("bb").disabled=$("bf").disabled=true;finish(ok,"",$("q"));
+  if(!ok){const d=fixCard(o,`${analog(t)}<div class="big" style="font-size:2.6rem">${dig(t)}</div>`)}})},
+type(t,o){o.innerHTML=`<div class="typ"><label>uur<input id="ih" inputmode="numeric" maxlength="2" autocomplete="off"></label><span aria-hidden="true">:</span><label>minuten<input id="im" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>`;
+ addChk(o,b=>{const h=$("ih").value,m=$("im").value;if(h===""||m===""){$("fb").className="fb no";$("fb").textContent="Vul uur en minuten in.";return}
+  const ok=+m==t.m&&+h==t.h;b.classList.add("hide");$("ih").disabled=$("im").disabled=true;finish(ok,"",$("q"));
+  if(!ok){const d=fixCard(o,`<div class="big" style="font-size:4.4rem">${dig(t)}</div>${EARB}`);d.querySelector("button").onclick=()=>speak(say(t))}})},
+words(t,o){const L=LV[lvl-1];
+ o.innerHTML=`<div class="sent q" style="min-height:0"><span class="lbl">het is</span> <select id="s1" aria-label="minuten"><option value="">kies</option>${L.map(m=>`<option value="${m}">${m?pstr(m):"–"}</option>`).join("")}</select> <select id="s2" aria-label="uur"><option value="">kies</option>${[1,2,3,4,5,6,7,8,9,10,11,12].map(v=>`<option value="${v}">${NW[v%12]}</option>`).join("")}</select> <span id="uu" class="hide">uur</span> <select id="s3" aria-label="dagdeel"><option value="">kies</option>${DD.map((d,i)=>`<option value="${i}">${d}</option>`).join("")}</select></div><p class="hint">Kies "–" voor een heel uur.</p>`;
+ $("s1").onchange=()=>$("uu").classList.toggle("hide",$("s1").value!=="0");
+ addChk(o,b=>{const a=$("s1").value,h=$("s2").value,d=$("s3").value;if(a===""||h===""||d===""){$("fb").className="fb no";$("fb").textContent="Kies in elk menu een antwoord.";return}
+  const m=+a,ok=m==t.m&&(+h)%12==(m<30?t.h:t.h+1)%12&&+d==didx(t.h);b.classList.add("hide");["s1","s2","s3"].forEach(i=>$(i).disabled=true);finish(ok,"",$("q"));
+  if(!ok){const x=fixCard(o,`<div class="big" style="font-size:1.8rem">${say(t)}</div>${EARB}`);x.querySelector("button").onclick=()=>speak(say(t))}})},
+record(t,o){o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label="opnemen">${REC}</button><div class="hint" id="rl">opnemen</div></div><div id="rr"></div><div class="two" id="rp" style="margin-top:12px"></div>`;
  const rb=$("rb"),rl=$("rl");let url=null;
  const ui=on=>{rb.classList.toggle("on",on);rb.innerHTML=on?STOP:REC;rb.setAttribute("aria-label",on?"stop":"opnemen");rl.textContent=on?"stop":"opnemen"};
  const own=()=>{const a=new Audio(url);R.a=a;a.play().catch(()=>{})};
  function ctl(){$("rp").innerHTML="";const b=document.createElement("button");b.className="act chk";b.textContent="controle";$("rr").innerHTML="";$("rr").appendChild(b);
-  b.onclick=()=>{b.disabled=true;$("fb").textContent="";$("next").classList.remove("hide");const a=new Audio(url);R.a=a;
-   const fin=()=>{if(!b.isConnected)return;b.disabled=false;$("next").classList.remove("hide");$("rp").innerHTML=`<button class="ic" id="r1" aria-label="Mijn opname">${MIC}</button><button class="ic" id="r2" aria-label="Voorbeeld">${EAR}</button>`;$("r1").onclick=own;$("r2").onclick=()=>speak(spoken(n))};
-   a.onended=a.onerror=()=>speak(spoken(n),fin);a.play().catch(()=>speak(spoken(n),fin))}}
+  b.onclick=()=>{b.disabled=true;$("fb").textContent="";const a=new Audio(url);R.a=a;
+   const fin=()=>{b.disabled=false;$("next").classList.remove("hide");$("rp").innerHTML=`<button class="ic" id="r1" aria-label="mijn opname">${MIC}</button><button class="ic" id="r2" aria-label="voorbeeld">${EAR}</button>`;$("r1").onclick=own;$("r2").onclick=()=>speak(say(t))};
+   a.onended=a.onerror=()=>speak(say(t),fin);a.play().catch(()=>speak(say(t),fin))}}
  rb.onclick=async()=>{try{speechSynthesis.cancel()}catch(e){}
   if(R.mr&&R.mr.state=="recording"){R.mr.stop();return}
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(st),ch=[];R.mr=mr;
    mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
    mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearTimeout(R.t);ui(false);if(!ch.length)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/mp4"}));ctl()};
-   mr.start();ui(true);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},10000)}
-  catch(e){$("fb").className="fb no";$("fb").textContent="Microfoon niet beschikbaar.";$("next").classList.remove("hide")}}}
-function zegGetal(n){stopTel();const id=beurt,d=lvl==5?spoken(n).split(", "):[spoken(n)],r=lvl==5?.4:.5,
- een=eind=>d.map((t,j)=>[t,j<d.length-1?600:eind,r]),l=[...een(1200),["ik herhaal",900,.8],...een(0)];let i=0;
- const volgende=()=>{if(id!=beurt||i>=l.length)return;const [t,w,r]=l[i++];speak(t,()=>{if(id==beurt)pauze=setTimeout(volgende,w)},r)};volgende()}
-function schrijven(n){const dc=n.dec!==undefined;$("q").innerHTML=`<button class="act sec" id="pl" aria-label="Luister">${EAR}luister</button>`;
- $("pl").onclick=()=>zegGetal(n);pauze=setTimeout(()=>zegGetal(n),150);
- $("ask").textContent="Schrijf het getal.";const o=$("opts");
- o.innerHTML=`<div style="display:flex;justify-content:center;align-items:center;gap:10px"><input id="nin" class="nin" inputmode="${dc?"decimal":"numeric"}" autocomplete="off" aria-label="Getal"></div>`;
- const c=addChk(o,b=>{const raw=$("nin").value;if(!/\d/.test(raw)){$("fb").className="fb no";$("fb").textContent="Vul een getal in.";return}
-  const ok=dc?Math.round(parseFloat(raw.replace(/[^\d.,]/g,"").replace(",","."))*100)===Math.round(parseFloat(n.i+"."+n.dec)*100):+raw.replace(/\D/g,"")===n.n;
-  stopTel();b.classList.add("hide");$("nin").disabled=true;finish(ok,"",$("q"));
-  if(!ok){const d=document.createElement("div");d.className="fix";d.innerHTML=`<span class="hint">juist is</span>${bigHtml(n,1)}<button class="ic" aria-label="Luister">${EAR}</button>`;
-   o.appendChild(d);d.querySelector("button").onclick=()=>speak(spoken(n),null,lvl==5?.4:.5);d.scrollIntoView({block:"nearest",behavior:"smooth"})}});
- $("nin").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();c.click()}}}
-/* telefoonnummers */
-const ZONE=["011","013","014","015","016","050","051","052","053","054","055","056","057","058","059","089"];
-const GSM=["0468","0470","0471","0472","0473","0474","0475","0476","0477","0478","0479","0484","0485","0486","0487","0488","0489","0491","0492","0493","0494","0495","0496","0497","0498","0499"];
-const TEMPO=[[.6,1100],[.85,400],[.6,1100],[.85,400],[1.35,0]];
-const cijfers=s=>[...s].map(c=>U[+c]);
-const paren=s=>s.match(/\d\d/g).flatMap(p=>p[0]=="0"?cijfers(p):[w99(+p,1)]);
-function genTel(){const gsm=Math.random()<.5,kop=pick(gsm?GSM:ZONE);let rest="";for(let i=0;i<6;i++)rest+=rnd(10);return {gsm,kop,rest,n:kop+rest,toon:kop+" "+rest.match(/\d\d/g).join(" ")}}
-function delen(t){if(lvl<3)return cijfers(t.n);return (t.gsm?cijfers(t.kop):["nul",w99(+t.kop.slice(1),1)]).concat(paren(t.rest))}
-let beurt=0,pauze=0;
-function stopTel(){beurt++;clearTimeout(pauze);try{speechSynthesis.cancel()}catch(e){}}
-function zegTel(t){stopTel();const id=beurt,[rate,gap]=TEMPO[lvl-1],d=delen(t);
- const reeks=gap?d.map((x,i)=>[x,i<d.length-1?gap:0]):[[d.join(", "),0]];
- const lijst=reeks.map(x=>[x[0],x[1],rate]);lijst[lijst.length-1][1]=1200;lijst.push(["ik herhaal",900,.8],...reeks.map(x=>[x[0],x[1],rate]));
- let i=0;const volgende=()=>{if(id!=beurt||i>=lijst.length)return;const [txt,wacht,r]=lijst[i++];
-  speak(txt,()=>{if(id==beurt)pauze=setTimeout(volgende,wacht)},r)};
- volgende()}
-function telefoon(){const t=genTel();$("q").innerHTML=`<button class="act sec" id="pl" aria-label="Luister">${EAR}luister</button>`;
- $("pl").onclick=()=>zegTel(t);pauze=setTimeout(()=>zegTel(t),150);
- $("ask").textContent="Schrijf het telefoonnummer.";const o=$("opts");
- o.innerHTML=`<div style="display:flex;justify-content:center"><input id="nin" class="nin" type="tel" inputmode="numeric" maxlength="16" autocomplete="off" aria-label="Telefoonnummer"></div>`;
- const c=addChk(o,b=>{const raw=$("nin").value.replace(/\D/g,"");if(!raw){$("fb").className="fb no";$("fb").textContent="Vul een nummer in.";return}
-  const ok=raw===t.n;stopTel();b.classList.add("hide");$("nin").disabled=true;finish(ok,"",$("q"));
-  if(!ok){const d=document.createElement("div");d.className="fix";d.innerHTML=`<span class="hint">juist is</span><div class="big">${t.toon}</div><button class="ic" aria-label="Luister">${EAR}</button>`;
-   o.appendChild(d);d.querySelector("button").onclick=()=>zegTel(t);d.scrollIntoView({block:"nearest",behavior:"smooth"})}});
- $("nin").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();c.click()}}}
-/* rangtelwoorden */
-/* huid, haar, kapsel, bovenstuk, onderstuk, rok, grootte, extra */
-const MENS=[["#f1c7a3","#8a5a2b","k","#2f80c2","#34495e",0,1],["#f6d3b8","#e8b23a","l","#e0527a","#7b4fa3",1,.96],["#c98d62","#1f9e89","h","#f2a93b","#1f6f8b",1,.97],["#b97b50","#e06025","t","#4a9d5b","#5b4636",0,1.04,"b"],["#7a4a2e","#24170f","a","#f4c430","#3567a8",0,.98],["#efc9a0","#1c1c1c","k","#d9483b","#555f6b",0,.97,"g"],["#8d5a3a","#1b120c","k","#09b9bb","#2c4f7c",0,.72],["#f0bf98","#b5481f","p","#8e6cc9","#ec7fa0",1,.7],["#d9a577","#4a2d17","c","#ff8a5b","#5aa9e6",0,.5],["#efc4a4","#d5d5d5","n","#8a7560","#4d4d57",0,.9,"s"],["#d8a47f","#e4e4e4","b","#6aa6a0","#8b5e83",1,.86,"g"]];
-function mens([h,hc,k,t,o,rok,s,x]){const R=(x,y,w,ht,f,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${ht}" rx="${r}" fill="${f}"/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,P=(d,f)=>`<path d="${d}" fill="${f}"/>`,D="rgba(0,0,0,.2)";
- /* van opzij, gezicht naar links (naar het loket) */
- const been=(bx,f)=>R(bx,rok?-30:-44,rok?6:9,rok?28:42,f)+R(bx-5,-6,rok?11:14,6,"#333");
- let a="";if(k=="l")a+=R(0,-98,15,40,hc,7);if(k=="a")a+=C(4,-93,17,hc);if(k=="h")a+=P("M-8-99Q14-110 15-88L17-64H0Z",hc);if(k=="p")a+=C(15,-83,7,hc);if(k=="b")a+=C(11,-97,6.5,hc);
- a+=been(1,rok?h:o)+been(1,D)+been(-7,rok?h:o);
- a+=R(-4,-79,8,8,h,0)+R(-9,-74,19,36,t,8);
- if(rok)a+=P("M-9-48H10L15-24H-13Z",o);
- a+=R(-3,-71,8,30,t,4)+R(-3,-71,8,30,D,4)+C(1,-41,3.8,h);
- a+=C(0,-87,12,h)+C(-11.5,-85,2.8,h);
- if(x=="b")a+=P("M-12-81Q-12-68 0-70Q8-74 6-86Q-1-76-12-81Z","#3a2a20");
- a+=C(-6,-89,1.8,"#222")+R(-10,-81,6,2,"#8c3b3b",1);
- if("klpab".includes(k))a+=P("M-11-92Q-9-102 2-101Q15-98 12-83L6-83Q7-95-11-92Z",hc);
- if(k=="h")a+=P("M-11-92Q-8-104 6-101Q15-96 13-82L5-76Q10-95-11-92Z",hc);
- if(k=="t")a+=P("M-13-93Q-12-111 3-109T13-88Q2-100-13-93Z",hc);
- if(k=="n")a+=C(8,-87,5,hc);
- if(k=="c")a+=P("M-3-98Q-7-111 6-106Q1-104 4-98Z",hc);
- if(x=="g")a+=`<circle cx="-6" cy="-89" r="4.8" fill="#345" opacity=".3"/>`+R(-2,-90,11,1.5,"#345",0);
- if(x=="s")a+=R(-18,-42,3.5,42,"#7a4a22")+R(-18,-45,11,4,"#7a4a22",2);
- return `<g transform="scale(${s})">${a}</g>`}
-const RW=["eerste","tweede","derde","vierde","vijfde","zesde","zevende","achtste","negende","tiende","elfde","twaalfde"];
-const RN=[5,7,11,7,11];
-/* begrip: [woord, plaats in een rij van n (vanaf 0)] */
-function begrippen(){const n=RN[lvl-1],l=RW.slice(0,Math.min(n,11)).map((w,i)=>[w,i]);
- if(lvl>=3)l.push(["laatste",n-1]);
- if(lvl==4||lvl==5)l.push(["voorste",0],["achterste",n-1]);
- if(lvl==5)l.push(["voorlaatste",n-2],["derde laatste",n-3],["middelste",(n-1)/2]);
- return l}
-const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
-const kort=i=>(i+1)+(Math.random()<.5?"e":i==0||i==7?"ste":"de");
-function rij(wie,ring,tik){const n=wie.length;
- let a=`<rect x="6" y="14" width="24" height="50" rx="2" fill="#a9dcf2" opacity=".65"/><path d="M11 44L24 20h4L11 52z" fill="#fff" opacity=".8"/><rect x="0" y="70" width="34" height="50" fill="#c99a66"/><rect x="0" y="63" width="42" height="9" rx="2" fill="#5a3a22"/><rect x="0" y="120" width="${44+n*44}" height="5" fill="#e8e1d8"/>`;
- wie.forEach((m,i)=>{a+=`<g data-i="${i}" transform="translate(${66+i*44} 0)"${tik?` role="button" tabindex="0" aria-label="persoon" style="cursor:pointer"`:""}><rect class="vak" x="-22" y="4" width="44" height="124" rx="8" fill="transparent"/><g transform="translate(0 120)">${mens(m)}</g>${ring===i?'<ellipse cx="0" cy="66" rx="23" ry="61" fill="none" stroke="#e06025" stroke-width="5"/>':""}</g>`});
- return `<svg class="rij" viewBox="0 0 ${44+n*44} 128">${a}</svg>`}
-let vorig="";
-function rang(){const n=RN[lvl-1],l=begrippen(),wie=mix(MENS).slice(0,n),soort=pick(["tik","tik","kies","kies","cijfer"]);
- let b;if(soort=="cijfer"){const max=lvl==3||lvl==5?12:n;do{const i=rnd(max);b=[RW[i],i]}while(b[0]==vorig)}else do{b=pick(l)}while(b[0]==vorig);
- vorig=b[0];const [w,pos]=b,q=$("q"),o=$("opts"),zin=soort=="tik"?`Wie is de ${w}?`:`de ${w}`;
- const goed=()=>`Het is de ${w}.`;
- const luister=`<button class="act sec" id="pl" aria-label="Luister">${EAR}luister</button>`;
- if(soort!="kies"){q.innerHTML=luister+(soort=="tik"?rij(wie,null,true):"");$("pl").onclick=()=>speak(zin,null,.7);pauze=setTimeout(()=>speak(zin,null,.7),150)}
- if(soort=="tik"){$("ask").textContent="Tik op de juiste persoon.";
-  const g=[...q.querySelectorAll("g[data-i]")];
-  g.forEach(el=>{const kies=()=>{if(done)return;const ok=+el.dataset.i==pos,vak=(e,f)=>e.querySelector(".vak").setAttribute("fill",f);
-    vak(g[pos],"#b9e4d0");if(!ok)vak(el,"#f7c3a8");finish(ok,goed(),q)};
-   el.onclick=kies;el.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();kies()}}})}
- else if(soort=="cijfer"){$("ask").textContent="Kies het juiste.";o.className="grid";
-  const max=Math.max(n,pos+1,5),f=mix([pos,...mix([...Array(max).keys()].filter(i=>i!=pos)).slice(0,3)]);
-  f.forEach(i=>{const k=document.createElement("button");k.className="opt dig";k.textContent=kort(i);k._i=i;
-   k.onclick=()=>{if(done)return;[...o.children].forEach(x=>{x.disabled=true;if(x._i==pos)x.classList.add("ok")});if(i!=pos)k.classList.add("no");finish(i==pos,goed(),k)};o.appendChild(k)})}
- else{q.innerHTML=rij(wie,pos);$("ask").textContent="Wie is dit?";o.className="grid";
-  const gezien=new Set([pos]),fout=mix(l).filter(x=>!gezien.has(x[1])&&gezien.add(x[1])).slice(0,3);
-  mix([b,...fout]).forEach((c,i)=>{const d=document.createElement("div");d.className="opt sp";d._ok=c[1]==pos;
-   d.innerHTML=`<div class="num">${i+1}</div><div class="two"><button class="ic pl2" aria-label="luister ${i+1}">${EAR}</button><button class="ic pk" aria-label="kies ${i+1}">${CK}</button></div>`;
-   d.querySelector(".pl2").onclick=()=>speak("de "+c[0],null,.7);
-   d.querySelector(".pk").onclick=()=>{if(done)return;[...o.children].forEach(x=>{if(x._ok)x.classList.add("ok");x.querySelector(".pk").disabled=true});if(!d._ok)d.classList.add("no");finish(d._ok,goed(),d)};o.appendChild(d)})}}
-function showStart(){try{stopRec();stopTel()}catch(e){}
- $("ex").classList.add("hide");$("start").classList.remove("hide");[...$("md").children].forEach(b=>b.setAttribute("aria-pressed","false"))}
-function showEx(){$("start").classList.add("hide");$("ex").classList.remove("hide")}
-$("hm").onclick=showStart;
-function newQ(){stopRec();stopTel();done=false;$("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");$("opts").innerHTML="";
- $("opts").className="";mode=="rang"?rang():mode=="tel"?telefoon():mode=="lezen"?lezen(gen()):schrijven(gen());score()}
+   mr.start();ui(true);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},8000)}
+  catch(e){$("fb").className="fb no";$("fb").textContent="Microfoon niet beschikbaar."}}}};
+function hard(t){const kind=pick(ALFA?["hands","type","record"]:["hands","type","words","record"]);
+ const qf=kind=="hands"?pick(["digital","spoken"]):kind=="type"?pick(["analog","spoken"]):kind=="words"?"digital":pick(["analog","digital"]);
+ $("ask").textContent=kind=="hands"?"Zet de wijzers goed.":kind=="type"?"Typ de digitale klok.":kind=="words"?"Maak de zin af.":"Zeg de tijd.";
+ showQ(t,qf);const o=$("opts");o.className="";H[kind](t,o,qf)}
+function newQ(){stopRec();done=false;let t;do{t={h:rnd(24),m:pick(LV[lvl-1])}}while(last&&last.h==t.h&&last.m==t.m);last=t;
+ $("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");$("opts").innerHTML="";
+ mode=="kies"?easy(t):hard(t);score()}
 function score(){$("score").textContent=total?`juist: ${good} van ${total}`:""}
-function setState(l,m){showEx();const vijf=m=="tel"||m=="rang";if(vijf)l=Math.min(l,5);$("lv").children[5].classList.toggle("hide",vijf);lvl=l;mode=m;good=0;total=0;last=null;save();
+function setState(l,m){showEx();lvl=l;mode=m;good=0;total=0;last=null;save();
  [...$("lv").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1==lvl));
- [...$("md").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));$("desc").innerHTML=(vijf?"":DESC[lvl-1]).replace(/(\d)\.(?=\d{3})/g,'$1<span class="dot">.</span>');newQ()}
-for(let i=1;i<=6;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-label","Niveau "+i);b.onclick=()=>setState(i,mode);$("lv").appendChild(b)}
-const BOOK='<path d="M32 10C25 6 15 6 8 8v24c7-2 17-2 24 2 7-4 17-4 24-2V8c-7-2-17-2-24 2zM32 10v24"/>';
-const PENCIL='<g transform="rotate(-35 32 20)"><rect x="6" y="13" width="38" height="14" rx="1.5"/><path d="M44 13l12 7-12 7M13 13v14"/></g>';
-[["lezen","lezen",BOOK],["schrijven","schrijven",PENCIL]].forEach(m=>{const b=document.createElement("button");b.className="mb";b.dataset.m=m[0];b.innerHTML=`<svg viewBox="-24 0 88 40" style="width:82px" aria-hidden="true"><text x="3" y="26" text-anchor="end" font-size="16">123</text>${m[2]}</svg><span>${m[1]}</span>`;b.onclick=()=>setState(lvl,m[0]);$("md").appendChild(b)});
-const PHONE='<path d="M22 5l7 1 3 9-5 4c3 6 7 10 13 13l4-5 9 3 1 7c0 2-3 3-6 3C32 39 16 23 16 9c0-3 3-4 6-4z"/>';
-{const b=document.createElement("button");b.className="mb";b.dataset.m="tel";b.innerHTML=`<svg viewBox="0 0 64 44" aria-hidden="true">${PHONE}</svg><span>telefoonnummers</span>`;b.onclick=()=>setState(lvl,"tel");$("md").appendChild(b)}
-{const b=document.createElement("button");b.className="mb";b.dataset.m="rang";b.innerHTML=`<svg viewBox="0 0 64 44" aria-hidden="true"><g style="fill:#fff;stroke:none"><circle cx="8" cy="11" r="6"/><path d="M1 38V27a7 7 0 0 1 14 0v11z"/><circle cx="24" cy="11" r="6"/><path d="M17 38V27a7 7 0 0 1 14 0v11z"/><circle cx="40" cy="11" r="6"/><path d="M33 38V27a7 7 0 0 1 14 0v11z"/><circle cx="56" cy="11" r="6"/><path d="M49 38V27a7 7 0 0 1 14 0v11z"/></g></svg><span>rangtelwoorden</span>`;b.onclick=()=>setState(lvl,"rang");$("md").appendChild(b)}
+ [...$("md").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));$("desc").textContent=DESC[lvl-1];newQ()}
+MODES.forEach(m=>{const b=document.createElement("button");b.className="mb";b.dataset.m=m[0];b.innerHTML=`<svg viewBox="0 0 64 40" aria-hidden="true">${m[2]}</svg><span>${m[1]}</span>`;b.onclick=()=>setState(lvl,m[0]);$("md").appendChild(b)});
+for(let i=1;i<=6;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-label","niveau "+i);b.onclick=()=>setState(i,mode);$("lv").appendChild(b)}
 $("next").onclick=newQ;
 $("sb").onclick=()=>{snd=!snd;save();sndUi();if(snd)beep(true)};sndUi();
 try{speechSynthesis.getVoices()}catch(e){}
 showStart();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
 </script>
 </body>
 </html>
