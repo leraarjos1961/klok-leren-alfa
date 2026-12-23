@@ -98,7 +98,7 @@ svg.ci,.q svg.ci,.opt svg.ci{width:24px;height:24px}
 .tr{margin-bottom:4px}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px}
 .mb{min-height:84px;border:0;border-radius:8px;background:var(--pet);color:#fff;font:inherit;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
-.mb svg{width:56px;height:36px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mb svg{overflow:visible;width:56px;height:36px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .mb svg text{fill:#fff;stroke:none;font-weight:700;font-family:Calibri,Carlito,sans-serif}
 .mb[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 9px var(--teal)}
 .mb:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
@@ -223,6 +223,42 @@ h1{margin:0;flex:0 1 auto}
 .wide #start:not(.hide){flex:1 0 auto}
 }
 @media(orientation:landscape) and (min-width:1400px) and (min-height:750px){.wide main{min-height:calc((100dvh - 24px)/1.3)}}
+/* v6: blokjes rechts naast schermicoon */
+@media(max-width:600px){#side{flex-direction:row;align-items:center;gap:4px}#side .shp{width:64px;height:24px}header,.inex header{gap:6px}#chip{flex:0 1 auto;min-width:0;white-space:normal}h1{font-size:1.1rem}}
+#ok{position:fixed;inset:0;z-index:20;background:#82ccb1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:60px 8px 12px;overflow:auto}
+#ok.roze{background:#f6d2c0}
+#okh{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;width:44px;height:44px;border:0;border-radius:8px;background:#056181;display:flex;align-items:center;justify-content:center;padding:0}
+#ok svg.cl{width:min(96vw,calc(100dvh - 190px));height:min(96vw,calc(100dvh - 190px));flex:none;user-select:none}
+.okt{display:flex;gap:16px;align-items:center;justify-content:center}
+.okt button{min-width:80px;min-height:72px;border:0;border-radius:12px;background:#fff;color:#056181;display:flex;align-items:center;justify-content:center;font:700 1.6rem Calibri,Carlito,sans-serif;padding:6px}
+.okt .ddw svg{width:76px;height:54px}
+.okt .mi{width:40px;height:50px}
+@media(orientation:landscape){#ok{padding:8px 60px}#ok.ana{flex-direction:row;gap:32px}#ok.ana .okt{flex-direction:column}#ok svg.cl{width:calc(100dvh - 24px);height:calc(100dvh - 24px)}}
+/* v7 */
+#okf{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px);width:44px;height:44px;border:0;border-radius:8px;background:#056181;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+#ok.n1 svg.cl text:not(:nth-of-type(3n)),#ok.n2 svg.cl text,#ok.n3 svg.cl text,#ok.n3 svg.cl>line{display:none}
+@media(orientation:landscape){
+#ok.ana{padding:8px 60px}
+#ok.ana svg.cl{width:min(calc(100dvh - 24px),calc(100vw - 280px));height:min(calc(100dvh - 24px),calc(100vw - 280px))}
+#ok.ana .okt{align-items:center}
+}
+/* v8: melding boven dagdeel */
+#ok.ana .okt{gap:16px}
+.okt button{width:92px}
+.okdd{position:relative}
+#okw{visibility:hidden;position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);width:130px;color:#fff;font-weight:700;font-size:1.3rem;line-height:1.1;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none}
+#okw.aan{visibility:visible}
+#okw svg{display:block;margin:2px auto 0;width:30px;height:30px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+@media(orientation:portrait){#ok.ana .okt{margin-top:58px}#ok.ana svg.cl{width:min(96vw,calc(100dvh - 260px));height:min(96vw,calc(100dvh - 260px))}}
+@media(orientation:landscape){#ok.ana .okt{margin-top:62px}}
+/* v8: grote digitale klok */
+.okd{display:grid;grid-template-columns:auto auto auto;gap:10px;justify-items:center;align-items:center;width:max-content;flex:none}
+.okd button{width:100px;height:56px;border:0;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.okd button svg{width:44px;height:44px}
+.okd #oke{width:80px}
+.okd button svg.mi{width:36px;height:45px}
+.okd b{background:#000;color:#fff;font-size:var(--f,100px);line-height:1.15;padding:0 .12em;border-radius:12px;font-variant-numeric:tabular-nums}
+@media(orientation:portrait) and (max-width:600px){.okd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -254,7 +290,7 @@ const REC='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r
 const STOP='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#c8352a" stroke-width="3"/><rect x="15" y="15" width="18" height="18" rx="3" fill="#c8352a"/></svg>';
 const CHEV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const SM='<circle cx="32" cy="20" r="16"/><circle cx="26" cy="15" r="2" fill="#fff" stroke="none"/><circle cx="38" cy="15" r="2" fill="#fff" stroke="none"/>';
-const MODES=[["kies","kiezen",SM+'<path d="M23 24q9 9 18 0"/>'],["zelf","zelf doen",SM+'<path d="M24 27h16"/>']];
+const MODES=[["kies","kiezen",SM+'<path d="M23 24q9 9 18 0"/><circle cx="3" cy="7" r="7.5"/><path d="M3 3v4h3.500"/>'],["zelf","zelf doen",SM+'<path d="M24 27h16"/><circle cx="3" cy="7" r="7.5"/><path d="M3 3v4h3.500"/>']];
 function rays(cx,cy,r1,r2,angs,c){return angs.map(a=>{const x=Math.PI*a/180;return `<line x1="${cx+Math.cos(x)*r1}" y1="${cy+Math.sin(x)*r1}" x2="${cx+Math.cos(x)*r2}" y2="${cy+Math.sin(x)*r2}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`}).join("")}
 function analog({h,m},ed){let t="";
  for(let i=0;i<60;i++){const b=i%5==0;t+=`<line x1="100" y1="${b?10:9}" x2="100" y2="${b?19:14}" stroke="#333" stroke-width="${b?3:1.2}" transform="rotate(${i*6} 100 100)"/>`}
@@ -374,9 +410,65 @@ function score(){$("score").textContent=total?`juist: ${good} van ${total}`:""}
 function setState(l,m){showEx();lvl=l;mode=m;good=0;total=0;last=null;save();
  [...$("lv").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1==lvl));
  [...$("md").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));$("desc").textContent=DESC[lvl-1];newQ()}
-MODES.forEach(m=>{const b=document.createElement("button");b.className="mb";b.dataset.m=m[0];b.innerHTML=`<svg viewBox="0 0 64 40" aria-hidden="true">${m[2]}</svg><span>${m[1]}</span>`;b.onclick=()=>setState(lvl,m[0]);$("md").appendChild(b)});
+MODES.forEach(m=>{const b=document.createElement("button");b.className="mb";b.dataset.m=m[0];b.innerHTML=`<svg viewBox="-3 -1 70 42" aria-hidden="true">${m[2]}</svg><span>${m[1]}</span>`;b.onclick=()=>setState(lvl,m[0]);$("md").appendChild(b)});
 for(let i=1;i<=6;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-label","niveau "+i);b.onclick=()=>setState(i,mode);$("lv").appendChild(b)}
 $("next").onclick=newQ;
+/* v6: oefenklokken */
+function oefenklok(ana){
+ const o=document.createElement("div");o.id="ok";o.className=ana?"ana":"dig";
+ let stopFit=()=>{},hp=0,mp=0,dd=2,nr=0,h=12,m=0;
+ const chg=()=>{o.classList.remove("roze");const w=o.querySelector("#okw");if(w)w.classList.remove("aan");try{speechSynthesis.cancel()}catch(e){}};
+ const home=`<button type="button" id="okh" aria-label="startscherm">${$("hm").innerHTML}</button>`;
+ const ear=`<button type="button" id="oke" aria-label="luister">${EAR}</button>`;
+ const luister=txt=>{o.classList.add("roze");speak(txt)};
+ const sluit=()=>{stopFit();fsUit();chg();o.remove();document.body.style.overflow="";showStart()};
+ document.body.style.overflow="hidden";
+ if(ana){
+  o.innerHTML=home+analog({h:0,m:0},true)+`<div class="okt"><div class="okdd"><button type="button" id="okd" aria-label="dagdeel"></button><span id="okw" role="status">wijzig het dagdeel<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></span></div>${ear}<button type="button" id="okn" aria-label="cijfers tonen of verbergen">1 2 3</button></div>`;
+  document.body.appendChild(o);
+  const svg=o.querySelector("svg.cl"),hg=svg.querySelector(".hg"),mg=svg.querySelector(".mg");let drag=null;
+  const uur=()=>((Math.round((hp*5-mp*5)/60)%12)+12)%12;
+  const fout=()=>dd!=didx(uur())&&dd!=didx(uur()+12);
+    const upd=()=>{hg.setAttribute("transform",`rotate(${hp*2.5} 100 100)`);mg.setAttribute("transform",`rotate(${mp*30} 100 100)`)};
+  const dag=()=>$("okd").innerHTML=dagIcon(dd*6);
+  const pos=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return{a:(Math.atan2(x,-y)*180/Math.PI+360)%360,r:Math.hypot(x,y)/(r.width/2)}};
+  const zet=a=>{const n=drag=="h"?Math.round(a/2.5)%144:Math.round(a/30)%12;if(n!=(drag=="h"?hp:mp)){drag=="h"?hp=n:mp=n;chg();upd()}};
+  const dif=(a,b)=>Math.abs((a-b+540)%360-180);
+  svg.addEventListener("pointerdown",e=>{const p=pos(e),dh=dif(p.a,hp*2.5),dm=dif(p.a,mp*30);
+   drag=dh<20&&p.r<.55&&(dm>=20||p.r<.45)?"h":dm<20?"m":p.r<.45?"h":"m";try{svg.setPointerCapture(e.pointerId)}catch(x){}zet(p.a)});
+  svg.addEventListener("pointermove",e=>{if(drag)zet(pos(e).a)});
+  ["pointerup","pointercancel"].forEach(v=>svg.addEventListener(v,()=>{drag=null}));
+  $("okd").onclick=()=>{dd=(dd+1)%4;chg();dag()};
+  $("okn").onclick=()=>{nr=(nr+1)%4;[1,2,3].forEach(i=>o.classList.toggle("n"+i,nr==i))};
+  $("oke").onclick=()=>{chg();if(fout()){beep(false);$("okw").classList.add("aan");return}const t={h:uur(),m:mp*5};luister(say(t).replace(dagdeel(t.h),DD[dd]))};
+  upd();dag();
+ }else{
+  const pijl=(id,l,d)=>`<button type="button" id="${id}" aria-label="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`,up="M4 16l8-8 8 8",dn="M4 8l8 8 8-8";
+  o.innerHTML=home+`<div class="okd">${pijl("hu","uur omhoog",up)}<span></span>${pijl("mu","minuten omhoog",up)}<b id="ou"></b><b>:</b><b id="om"></b>${pijl("hd","uur omlaag",dn)}${ear}${pijl("md2","minuten omlaag",dn)}</div>`;
+  document.body.appendChild(o);
+  const upd=()=>{$("ou").textContent=pad(h);$("om").textContent=pad(m)};
+  [["hu",1,0],["hd",23,0],["mu",0,5],["md2",0,55]].forEach(([id,a,b])=>$(id).onclick=()=>{h=(h+a)%24;m=(m+b)%60;chg();upd()});
+  $("oke").onclick=()=>luister(say({h,m}));
+  const fit=()=>{const k=o.querySelector(".okd"),draai=matchMedia("(orientation:portrait) and (max-width:600px)").matches,W=draai?innerHeight-124:innerWidth-16,H=draai?innerWidth-16:innerHeight-16;
+   k.style.setProperty("--f","100px");const vast=20,f=Math.min((W-vast)*100/(k.offsetWidth-vast),(H-132)/1.15);k.style.setProperty("--f",Math.floor(f)+"px")};
+  addEventListener("resize",fit);stopFit=()=>removeEventListener("resize",fit);
+  upd();fit();
+ }
+ $("okh").onclick=sluit;
+ const fsUit=volschermKnop(o);
+}
+function volschermKnop(o){
+ const d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen,exit=document.exitFullscreen||document.webkitExitFullscreen;
+ if(!req)return()=>{};
+ const b=document.createElement("button");b.type="button";b.id="okf";o.appendChild(b);
+ const on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),ev=["fullscreenchange","webkitfullscreenchange"];
+ const ui=()=>{b.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on()?"M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M4 15h5v5M9 15l-6 6M20 15h-5v5M15 15l6 6":"M3 8V3h5M3 3l6 6M16 3h5v5M21 3l-6 6M3 16v5h5M3 21l6-6M21 16v5h-5M21 21l-6-6"}"/></svg>`;b.setAttribute("aria-label",on()?"volledig scherm verlaten":"volledig scherm")};
+ b.onclick=async()=>{try{await(on()?exit.call(document):req.call(d))}catch(e){}};
+ ev.forEach(e=>document.addEventListener(e,ui));ui();
+ return()=>ev.forEach(e=>document.removeEventListener(e,ui));
+}
+[["oefenklok analoog",'<circle cx="32" cy="20" r="17"/><path d="M32 9v11l8 5"/>',true],["oefenklok digitaal",'<rect x="3" y="6" width="58" height="28" rx="5"/><text x="32" y="27" text-anchor="middle" font-size="19">12:00</text>',false]].forEach(([n,i,a])=>{
+ const b=document.createElement("button");b.className="mb";b.innerHTML=`<svg viewBox="0 0 64 40" aria-hidden="true">${i}</svg><span>${n}</span>`;b.onclick=e=>{e.stopPropagation();oefenklok(a)};$("md").appendChild(b)});
 /* v4: volledig scherm */
 (function(){
 const b=$("fs"),d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen,exit=document.exitFullscreen||document.webkitExitFullscreen;
