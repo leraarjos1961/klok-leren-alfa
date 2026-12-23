@@ -258,7 +258,8 @@ h1{margin:0;flex:0 1 auto}
 .okd #oke{width:80px}
 .okd button svg.mi{width:36px;height:45px}
 .okd b{background:#000;color:#fff;font-size:var(--f,100px);line-height:1.15;padding:0 .12em;border-radius:12px;font-variant-numeric:tabular-nums}
-@media(orientation:portrait) and (max-width:600px){.okd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}}
+@media(orientation:portrait){#ok.draai .okd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}}
+@media(orientation:portrait) and (max-width:600px){#ok:not(.draai) .okd #oke{grid-column:1/-1;grid-row:4}#ok:not(.draai) .okd #md2{grid-column:3}}
 </style>
 </head>
 <body>
@@ -449,21 +450,22 @@ function oefenklok(ana){
   const upd=()=>{$("ou").textContent=pad(h);$("om").textContent=pad(m)};
   [["hu",1,0],["hd",23,0],["mu",0,5],["md2",0,55]].forEach(([id,a,b])=>$(id).onclick=()=>{h=(h+a)%24;m=(m+b)%60;chg();upd()});
   $("oke").onclick=()=>luister(say({h,m}));
-  const fit=()=>{const k=o.querySelector(".okd"),draai=matchMedia("(orientation:portrait) and (max-width:600px)").matches,W=draai?innerHeight-124:innerWidth-16,H=draai?innerWidth-16:innerHeight-16;
+  const fit=()=>{const k=o.querySelector(".okd"),draai=o.classList.contains("draai")&&matchMedia("(orientation:portrait)").matches,W=draai?innerHeight-124:innerWidth-16,H=draai?innerWidth-16:innerHeight-16;
    k.style.setProperty("--f","100px");const vast=20,f=Math.min((W-vast)*100/(k.offsetWidth-vast),(H-132)/1.15);k.style.setProperty("--f",Math.floor(f)+"px")};
   addEventListener("resize",fit);stopFit=()=>removeEventListener("resize",fit);
   upd();fit();
  }
  $("okh").onclick=sluit;
- const fsUit=volschermKnop(o);
+ const fsUit=volschermKnop(o,!ana);
 }
-function volschermKnop(o){
+function volschermKnop(o,kantel){
  const d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen,exit=document.exitFullscreen||document.webkitExitFullscreen;
- if(!req)return()=>{};
+ if(!req&&!kantel)return()=>{};
+ let lig=false;
  const b=document.createElement("button");b.type="button";b.id="okf";o.appendChild(b);
- const on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),ev=["fullscreenchange","webkitfullscreenchange"];
- const ui=()=>{b.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on()?"M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M4 15h5v5M9 15l-6 6M20 15h-5v5M15 15l6 6":"M3 8V3h5M3 3l6 6M16 3h5v5M21 3l-6 6M3 16v5h5M3 21l6-6M21 16v5h-5M21 21l-6-6"}"/></svg>`;b.setAttribute("aria-label",on()?"volledig scherm verlaten":"volledig scherm")};
- b.onclick=async()=>{try{await(on()?exit.call(document):req.call(d))}catch(e){}};
+ const fs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),on=()=>kantel?lig:fs(),ev=["fullscreenchange","webkitfullscreenchange"];
+ const ui=e=>{if(kantel){if(e&&!fs())lig=false;o.classList.toggle("draai",lig);dispatchEvent(new Event("resize"))}b.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on()?"M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M4 15h5v5M9 15l-6 6M20 15h-5v5M15 15l6 6":"M3 8V3h5M3 3l6 6M16 3h5v5M21 3l-6 6M3 16v5h5M3 21l6-6M21 16v5h-5M21 21l-6-6"}"/></svg>`;b.setAttribute("aria-label",on()?"volledig scherm verlaten":"volledig scherm")};
+ b.onclick=async()=>{const uit=on();if(kantel){lig=!uit;ui()}try{if(uit){if(fs())await exit.call(document)}else if(req&&!fs())await req.call(d)}catch(e){}};
  ev.forEach(e=>document.addEventListener(e,ui));ui();
  return()=>ev.forEach(e=>document.removeEventListener(e,ui));
 }
