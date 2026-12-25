@@ -344,6 +344,7 @@ function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}S
    const alt=[0,1,2,3,4].map(k=>res.map(x=>(x[k]||x[0]).transcript).join(" ")),c=res[0].isFinal===false?0:res[0][0].confidence;
    let n=res.length&&alt.some(a=>goed(a))?(c>0&&c<ZEKER?1:2):0;
    if(!n&&res.length&&doel&&!/\d/.test(alt[0])&&bijna(plat(alt[0]),plat(doel())))n=1;
+   if(goed.veto&&goed.veto(alt[0]))n=0;
    if(!n&&((c>0&&c<ZEKER)||!/\d|twee|drie|vier|vijf|zes|zev|zeuv|acht|neg|tien|tig|elf|twaalf|nul|één|\been\b|half|kwart|uur|euro|cent|honderd|duizend|miljoen/i.test(alt.join(" ")))){gehoord(rb,alt[0],c);return opnieuw()}
    $("fb").textContent="";duim(rb,n);gehoord(rb,alt[0],c);klaar()};
   try{r=new SR();r.lang="nl-BE";r.maxAlternatives=5;r.continuous=!!lang;r.interimResults=true;
@@ -353,7 +354,12 @@ function luister(rb,ui,klaar,goed,lang,doel){if(SRA){try{SRA.abort()}catch(e){}S
   catch(e){fout="start";eind()}}}
 const getallen=s=>{const W={};for(let i=0;i<60;i++)W[plat((i<20?["nul","een","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"][i]:((i%10?["","een","twee","drie","vier","vijf","zes","zeven","acht","negen"][i%10]+"en":"")+["twintig","dertig","veertig","vijftig"][(i/10|0)-2])))]=i;Object.assign(W,{n:1,tree:3,fier:4,fijf:5,ses:6,sex:6,seks:6,zeve:7,agt:8,act:8,neege:9,tiene:10,twaalv:12});
  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(half|kwart)/g," $1 ").split(/[^a-z0-9]+/).map(x=>x in W?String(W[x]):x).filter(Boolean)};
+function foutDagdeel(t,s){const x=s.toLowerCase(),
+ d=x.match(/voormiddag|namiddag|middag|nacht|morgen|ochtend|avond/g),
+ u=x.match(/(?:^|[^\d])(00|1[3-9]|2[0-3])\s*(?::|\.|uur|u\b)/)||x.trim().match(/^(1[3-9]|2[0-3])\d\d$/);
+ return !!(d&&{nacht:0,morgen:1,ochtend:1,voormiddag:1,middag:2,namiddag:2,avond:3}[d[d.length-1]]!==didx(t.h))||!!(u&&+u[1]!==t.h)}
 function goedTijd(t,s){
+ if(foutDagdeel(t,s))return false;
  const A={over:"na",naar:"na",for:"voor",voor:"voor",na:"na",halve:"half",halv:"half",hal:"half",half:"half",kwart:"kwart",kwartier:"kwart"};
  const k=getallen(s).map(x=>/^\d+$/.test(x)?x:A[x]).filter(Boolean).join(" ").replace(/\b1 kwart/,"kwart").replace(/\bkwart\b/g,"15").replace(/(\d) 00\b/g,"$1");
  const doel=(t.h%12)*60+t.m,is=(h,m)=>((h*60+m)%720+720)%720==doel;let x;
@@ -449,7 +455,7 @@ record(t,o){o.innerHTML=`<div class="rec"><button class="rb" id="rb" aria-label=
    mr.start();ui(true);R.t=setTimeout(()=>{if(mr.state=="recording")mr.stop()},8000)}
   catch(e){if(rb.isConnected){$("fb").className="fb no";$("fb").textContent="De microfoon werkt niet.";antwoord()}}
   finally{busy=false}}
- luister(rb,ui,antwoord,s=>goedTijd(t,s),false,()=>say(t).replace(/^het is | 's \w+$/g,""));
+ luister(rb,ui,antwoord,Object.assign(s=>goedTijd(t,s),{veto:s=>foutDagdeel(t,s)}),false,()=>say(t).replace(/^het is | 's \w+$/g,""));
 }};
 function hard(t){const kind=pick(ALFA?["hands","type","record"]:["hands","type","words","record"]);
  const qf=kind=="hands"?pick(["digital","spoken"]):kind=="type"?pick(["analog","spoken"]):kind=="words"?"digital":pick(["analog","digital"]);
