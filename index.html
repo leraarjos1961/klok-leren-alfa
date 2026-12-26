@@ -267,6 +267,30 @@ h1{margin:0;flex:0 1 auto}
 #ok.smal.ana{flex-direction:column;gap:16px;padding:60px 8px 12px}
 #ok.smal.ana .okt{flex-direction:row;margin-top:58px}
 #ok.smal.ana svg.cl{width:min(480px,calc(100dvh - 250px));height:min(480px,calc(100dvh - 250px))}
+
+/* avatar helemaal onderaan op het startscherm */
+body:has(#start:not(.hide)){padding-bottom:env(safe-area-inset-bottom)}
+body:has(#start:not(.hide)) main{display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#start:not(.hide){flex:1 0 auto;min-height:0}
+#start .fbkw{margin-top:auto;padding-bottom:5px}
+@media(orientation:landscape) and (min-width:1400px) and (min-height:750px){body.wide:has(#start:not(.hide)) main{min-height:calc(100dvh/1.3)}}
+
+/* schermknop bij de oefenklokken */
+#okr{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 64px);width:44px;height:44px;border:0;border-radius:8px;background:#056181;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+#okr:last-child{right:calc(env(safe-area-inset-right) + 10px)}
+@media(orientation:landscape){
+#ok.lg{left:0;right:0;width:auto;transform:none;box-shadow:none;padding:0 60px;justify-content:center}
+#ok.lg.ana{flex-direction:row;gap:48px;padding:0 60px;align-items:center}
+#ok.lg.ana .okt{flex-direction:column;margin:0}
+#ok.lg.ana svg.cl{width:50dvh;height:50dvh}
+#ok.lg .okd{grid-template-columns:repeat(4,auto)}
+#ok.lg #hu{grid-area:1/1}#ok.lg #mu{grid-area:1/3}#ok.lg .okd>span{display:none}
+#ok.lg #ou{grid-area:2/1}#ok.lg .okd b:not([id]){grid-area:2/2}#ok.lg #om{grid-area:2/3}#ok.lg.dig #oke{grid-area:2/4;margin-left:24px}
+#ok.lg #hd{grid-area:3/1}#ok.lg #md2{grid-area:3/3}
+#ok.lg .okd button:not(#oke){width:72px;height:44px}
+#ok.lg .okd button:not(#oke) svg{width:30px;height:30px}
+}
+@media(orientation:portrait){#ok.lg::after{content:"Draai je toestel een kwartslag.";font-weight:700;text-align:center}}
 </style>
 </head>
 <body>
@@ -511,7 +535,8 @@ function oefenklok(ana){
   [["hu",1,0],["hd",23,0],["mu",0,5],["md2",0,55]].forEach(([id,a,b])=>$(id).onclick=()=>{h=(h+a)%24;m=(m+b)%60;chg();upd()});
   $("oke").onclick=()=>luister(say({h,m}));
   const fit=()=>{const k=o.querySelector(".okd"),draai=o.classList.contains("draai")&&matchMedia("(orientation:portrait)").matches,W=draai?innerHeight-124:o.clientWidth-16,H=draai?innerWidth-16:o.clientHeight-16;
-   k.style.setProperty("--f","100px");const vast=20,f=Math.min((W-vast)*100/(k.offsetWidth-vast),(H-132)/1.15);k.style.setProperty("--f",Math.floor(f)+"px")};
+   k.style.setProperty("--f","100px");const vast=20;let f=Math.min((W-vast)*100/(k.offsetWidth-vast),(H-132)/1.15);
+   if(o.classList.contains("lg")&&innerWidth>innerHeight){const kl=$("om").offsetLeft+$("om").offsetWidth-$("ou").offsetLeft;f=Math.min((o.clientWidth/2-vast)*100/(kl-vast),(o.clientHeight-220)/1.15)}k.style.setProperty("--f",Math.floor(f)+"px")};
   addEventListener("resize",fit);stopFit=()=>removeEventListener("resize",fit);
   upd();fit();
  }
@@ -520,11 +545,16 @@ function oefenklok(ana){
 }
 function volschermKnop(o,kantel){
  const d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen,exit=document.exitFullscreen||document.webkitExitFullscreen;
+ let lig=false,ui2=()=>{};
+ const r=document.createElement("button");r.type="button";r.id="okr";o.appendChild(r);
+ const breed=()=>document.body.classList.contains("wide"),rui=()=>{o.classList.toggle("lg",breed());r.innerHTML=$("rot").innerHTML;r.setAttribute("aria-label",breed()?"staand scherm":"liggend scherm")};
+ r.onclick=()=>{lig=false;$("rot").onclick();ui2();rui();dispatchEvent(new Event("resize"))};
+ rui();
  if(!req&&!kantel)return()=>{};
- let lig=false;
  const b=document.createElement("button");b.type="button";b.id="okf";o.appendChild(b);
  const fs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),on=()=>kantel?lig:fs(),ev=["fullscreenchange","webkitfullscreenchange"];
- const ui=e=>{o.classList.toggle("smal",matchMedia("(pointer:fine) and (min-width:700px)").matches&&!document.body.classList.contains("wide")&&!on());if(kantel){if(e&&!fs())lig=false;o.classList.toggle("draai",lig);dispatchEvent(new Event("resize"))}b.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on()?"M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M4 15h5v5M9 15l-6 6M20 15h-5v5M15 15l6 6":"M3 8V3h5M3 3l6 6M16 3h5v5M21 3l-6 6M3 16v5h5M3 21l6-6M21 16v5h-5M21 21l-6-6"}"/></svg>`;b.setAttribute("aria-label",on()?"volledig scherm verlaten":"volledig scherm")};
+ const ui=e=>{o.classList.toggle("smal",matchMedia("(pointer:fine) and (min-width:700px)").matches&&!document.body.classList.contains("wide")&&!on());if(kantel){if(e&&!fs())lig=false;o.classList.toggle("draai",lig&&!breed());dispatchEvent(new Event("resize"))}b.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on()?"M9 4v5H4M9 9L3 3M15 4v5h5M15 9l6-6M4 15h5v5M9 15l-6 6M20 15h-5v5M15 15l6 6":"M3 8V3h5M3 3l6 6M16 3h5v5M21 3l-6 6M3 16v5h5M3 21l6-6M21 16v5h-5M21 21l-6-6"}"/></svg>`;b.setAttribute("aria-label",on()?"volledig scherm verlaten":"volledig scherm")};
+ ui2=ui;
  b.onclick=async()=>{const uit=on();if(kantel){lig=!uit;ui()}try{if(uit){if(fs())await exit.call(document)}else if(req&&!fs())await req.call(d)}catch(e){}};
  ev.forEach(e=>document.addEventListener(e,ui));ui();
  return()=>ev.forEach(e=>document.removeEventListener(e,ui));
